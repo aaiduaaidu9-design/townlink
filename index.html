@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b8f4e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Townlink">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="All-in-one local super app for Horowpothana: Rides (Tuk, Bike, Car, Van), Food & Market delivery, Flash Parcels, live tracking, Store & Driver partner modes in English, Tamil & Sinhala.">
+<title>Townlink — Horowpothana Super App</title>
+<style>
+:root{
+  --brand:#0b8f4e;
+  --brand-d:#066837;
+  --brand-l:#e6f6ed;
+  --accent:#f59e0b;
+  --accent-l:#fef3c7;
+  --bg:#f4f6f5;
+  --shell:#eef2ef;
+  --card:#ffffff;
+  --fld:#edf1ee;
+  --tx:#12241a;
+  --mu:#5f7267;
+  --ln:#dde5df;
+  --red:#dc2626;
+  --red-l:#fee2e2;
+  --blue:#2563eb;
+  --blue-l:#dbeafe;
+  --map-bg:#e9f1ea;
+  --map-park:#d2ebd5;
+  --map-water:#bfe3f4;
+  --map-road:#ffffff;
+  --map-hwy:#fde6a6;
+  --map-lane:#d2dcd4;
+  --map-lbl:#2b4737;
+  --sh:0 2px 12px rgba(10,45,25,.07);
+  --sh-lg:0 10px 30px rgba(10,45,25,.14);
+  --r:18px;
+  --r-sm:12px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --brand:#27b86f;
+  --brand-d:#1c9458;
+  --brand-l:#123322;
+  --accent:#fbbf24;
+  --accent-l:#33270b;
+  --bg:#0b120e;
+  --shell:#070c09;
+  --card:#132019;
+  --fld:#1b2c23;
+  --tx:#e8f3ec;
+  --mu:#90a699;
+  --ln:#22382c;
+  --red:#f87171;
+  --red-l:#3a1616;
+  --blue:#60a5fa;
+  --blue-l:#142847;
+  --map-bg:#14211a;
+  --map-park:#163020;
+  --map-water:#133142;
+  --map-road:#263b30;
+  --map-hwy:#5e4a19;
+  --map-lane:#1d2e25;
+  --map-lbl:#b7cec0;
+  --sh:0 2px 12px rgba(0,0,0,.35);
+  --sh-lg:0 12px 34px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Tamil","Noto Sans Sinhala","Latha","Iskoola Pota",Roboto,sans-serif;background:var(--shell);color:var(--tx)}
+body{display:flex;justify-content:center;align-items:stretch}
+#app{
+  width:100%;max-width:460px;height:100%;background:var(--bg);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.12);
+}
+@media(max-width:480px){#app{max-width:100%;box-shadow:none}}
+/* Header */
+header#hdr{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 14px;background:var(--card);border-bottom:1px solid var(--ln);
+  flex:none;z-index:20;
+  padding-top:calc(10px + env(safe-area-inset-top,0px));
+}
+.hdr-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.brand-dot{
+  width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand),#0a6e3d);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:-.5px;flex:none;
+}
+.loc-pill{
+  display:flex;align-items:center;gap:5px;background:var(--fld);color:var(--tx);
+  border:0;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:600;
+  cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.hdr-right{display:flex;align-items:center;gap:6px;flex:none}
+.icon-btn{
+  min-width:34px;height:34px;padding:0 8px;border-radius:11px;border:1px solid var(--ln);
+  background:var(--card);color:var(--tx);font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative;
+}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn .dot-cnt{
+  position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;
+  background:var(--red);color:#fff;border-radius:9px;font-size:10px;font-weight:700;
+  display:grid;place-items:center;
+}
+/* Main scroll area */
+main#main{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px 92px;scroll-behavior:smooth}
+main#main.no-pad-bot{padding-bottom:24px}
+main#main.flush{padding:0 0 92px}
+/* Bottom Navigation */
+nav#nav{
+  position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  display:flex;background:var(--card);border:1px solid var(--ln);
+  border-radius:22px;padding:6px 4px;box-shadow:var(--sh-lg);z-index:30;
+}
+nav#nav:empty{display:none}
+nav#nav button{
+  flex:1;background:none;border:0;color:var(--mu);font:inherit;font-size:10.5px;font-weight:500;
+  padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  cursor:pointer;position:relative;border-radius:14px;transition:color .15s,background .15s;
+}
+nav#nav button b{font-size:19px;font-weight:400;line-height:1.1}
+nav#nav button.on{color:var(--brand);font-weight:700;background:var(--brand-l)}
+nav#nav .badge{
+  position:absolute;top:0;left:58%;background:var(--red);color:#fff;border-radius:10px;
+  font-size:10px;font-weight:700;padding:1px 5px;min-width:17px;text-align:center;
+}
+/* Typography & Controls */
+h1{font-size:21px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+h2{font-size:15px;font-weight:700;margin:16px 0 8px;display:flex;align-items:center;justify-content:space-between}
+h3{font-size:14px;font-weight:700}
+p,.mu{color:var(--mu);font-size:12.5px;line-height:1.4}
+.xs{font-size:11px;color:var(--mu)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:2px solid var(--brand);outline-offset:2px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--brand);color:#fff;border:0;border-radius:14px;padding:13px 16px;
+  width:100%;font-weight:700;font-size:14.5px;text-decoration:none;
+  transition:transform .12s,opacity .15s,background .15s;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.o{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.sec{background:var(--fld);color:var(--tx)}
+.btn.warn{background:var(--accent);color:#1f1600}
+.btn.danger{background:var(--red);color:#fff}
+.btn.danger-o{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.sm{padding:8px 13px;width:auto;font-size:12.5px;border-radius:11px}
+.btn.xs{padding:6px 10px;width:auto;font-size:11.5px;border-radius:9px}
+.back{
+  display:inline-flex;align-items:center;gap:4px;background:var(--fld);color:var(--tx);
+  border:0;border-radius:12px;padding:7px 12px;font-weight:600;font-size:13px;margin-bottom:10px;
+}
+/* Cards & Layout */
+.card{
+  background:var(--card);border:1px solid var(--ln);border-radius:var(--r);
+  padding:13px;margin-bottom:11px;box-shadow:var(--sh);
+}
+.card.tap{width:100%;text-align:left;color:var(--tx);display:block;transition:transform .1s,border-color .15s}
+.card.tap:active{transform:scale(.99)}
+.card.tap:hover{border-color:var(--brand)}
+.gcard{
+  background:linear-gradient(135deg,var(--brand),#0a6d3d);color:#fff;
+  border-radius:var(--r);padding:14px;margin-bottom:11px;border:0;box-shadow:var(--sh);
+}
+.gcard p,.gcard .mu{color:rgba(255,255,255,.84)}
+.acard{
+  background:linear-gradient(135deg,#f59e0b,#d97706);color:#1d1300;
+  border-radius:var(--r);padding:13px;margin-bottom:11px;border:0;
+}
+.row{display:flex;align-items:center;gap:10px}
+.row.top{align-items:flex-start}
+.row.wrap{flex-wrap:wrap}
+.sp{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.thumb{
+  width:56px;height:56px;border-radius:15px;background:var(--fld);color:var(--tx);
+  display:grid;place-items:center;font-size:28px;overflow:hidden;flex:none;
+}
+.thumb.lg{width:70px;height:70px;font-size:36px;border-radius:18px}
+.thumb.sm{width:42px;height:42px;font-size:21px;border-radius:12px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+/* Inputs */
+label.fld-lbl{display:block;font-size:11.5px;font-weight:700;color:var(--mu);margin:4px 0 4px}
+input,select,textarea{
+  font:inherit;font-size:13.5px;width:100%;padding:11px 13px;border-radius:12px;
+  border:1.5px solid var(--ln);background:var(--fld);color:var(--tx);margin-bottom:9px;
+  transition:border-color .15s,background .15s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);background:var(--card);outline:none}
+textarea{min-height:66px;resize:vertical}
+.search-bar{
+  display:flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--ln);
+  border-radius:16px;padding:10px 13px;margin:10px 0;box-shadow:var(--sh);
+}
+.search-bar input{border:0;background:transparent;padding:2px 0;margin:0;font-size:14px}
+.search-bar input:focus{background:transparent}
+/* Pills, Badges, Segmented */
+.pill{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:20px;background:var(--brand-l);color:var(--brand-d);white-space:nowrap;
+}
+:root[data-theme="dark"] .pill{color:var(--brand)}
+.pill.p{background:var(--accent-l);color:#925800}
+:root[data-theme="dark"] .pill.p{color:var(--accent)}
+.pill.w{background:var(--blue-l);color:var(--blue)}
+.pill.r{background:var(--red-l);color:var(--red)}
+.pill.n{background:var(--fld);color:var(--mu)}
+.seg{display:flex;gap:5px;background:var(--fld);padding:4px;border-radius:14px;margin-bottom:12px}
+.seg button{
+  flex:1;padding:9px 8px;border:0;border-radius:10px;background:transparent;
+  color:var(--mu);font-size:12.5px;font-weight:600;transition:all .15s;
+}
+.seg button.on{background:var(--card);color:var(--brand);box-shadow:var(--sh);font-weight:700}
+/* Service Hub Grid */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 4px}
+.svc-tile{
+  background:var(--card);border:1px solid var(--ln);border-radius:17px;padding:12px 6px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--tx);
+  box-shadow:var(--sh);transition:transform .12s,border-color .15s;position:relative;
+}
+.svc-tile:active{transform:scale(.95)}
+.svc-tile:hover{border-color:var(--brand)}
+.svc-tile .ic{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:25px;
+  background:var(--brand-l);
+}
+.svc-tile.amber .ic{background:var(--accent-l)}
+.svc-tile.blue .ic{background:var(--blue-l)}
+.svc-tile span{font-size:12px;font-weight:700;text-align:center}
+.svc-tile small{font-size:10px;color:var(--mu);margin-top:-3px}
+.svc-tag{
+  position:absolute;top:5px;right:5px;background:var(--accent);color:#1f1600;
+  font-size:9px;font-weight:800;padding:1px 5px;border-radius:6px;
+}
+/* Horizontal scroller */
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;background:var(--card);border:1px solid var(--ln);border-radius:20px;
+  padding:7px 13px;font-size:12px;font-weight:600;color:var(--tx);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.promo-card{
+  flex:none;width:236px;border-radius:17px;padding:13px;color:#fff;
+  background:linear-gradient(135deg,#0b8f4e,#065f32);display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+}
+.promo-card.amb{background:linear-gradient(135deg,#d97706,#92400e)}
+.promo-card.blu{background:linear-gradient(135deg,#1d4ed8,#1e3a8a)}
+.promo-card p{color:rgba(255,255,255,.88);font-size:11.5px}
+/* Qty controls — high contrast everywhere */
+.qty{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.qty button{
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);
+  background:var(--fld);color:var(--tx);font-size:17px;font-weight:700;
+  display:grid;place-items:center;line-height:1;
+}
+.gcard .qty button{background:#fff;color:var(--brand-d);border-color:#fff}
+.qty button:active{transform:scale(.9)}
+/* Vehicle selector */
+.veh-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:10px 12px;
+  margin-bottom:8px;text-align:left;color:var(--tx);transition:border-color .15s,background .15s;
+}
+.veh-opt.on{border-color:var(--brand);background:var(--brand-l)}
+.veh-ic{font-size:30px;width:44px;text-align:center;flex:none}
+/* Map */
+.map-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:var(--map-bg);box-shadow:var(--sh)}
+.map-wrap.edge{border-radius:0;border-left:0;border-right:0;border-top:0}
+.map-svg{display:block;width:100%;height:auto;user-select:none;touch-action:manipulation}
+.map-overlay-top{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.map-overlay-top>*{pointer-events:auto}
+.map-overlay-bot{position:absolute;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;pointer-events:none}
+.map-overlay-bot>*{pointer-events:auto}
+.map-chip{
+  background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:12px;
+  padding:5px 9px;font-size:11px;font-weight:700;box-shadow:var(--sh);
+}
+.map-chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.map-zoom{display:flex;flex-direction:column;gap:4px}
+.map-zoom button{
+  width:30px;height:30px;border-radius:10px;border:1px solid var(--ln);
+  background:var(--card);color:var(--tx);font-weight:800;font-size:16px;box-shadow:var(--sh);
+}
+@keyframes pulseRing{
+  0%{r:8;opacity:.75}
+  100%{r:28;opacity:0}
+}
+.pulse-ring{animation:pulseRing 1.6s ease-out infinite}
+@keyframes dashMove{
+  to{stroke-dashoffset:-24}
+}
+.route-dash{animation:dashMove 1s linear infinite}
+/* Timeline / Steps */
+.steps{display:flex;flex-direction:column;gap:0;margin:8px 0}
+.step{display:flex;align-items:flex-start;gap:10px;position:relative;padding-bottom:12px}
+.step:last-child{padding-bottom:0}
+.step::before{
+  content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--ln);
+}
+.step:last-child::before{display:none}
+.step.done::before{background:var(--brand)}
+.step-dot{
+  width:20px;height:20px;border-radius:50%;flex:none;background:var(--fld);border:2px solid var(--ln);
+  display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;z-index:1;
+}
+.step.done .step-dot{background:var(--brand);border-color:var(--brand)}
+.step.cur .step-dot{background:var(--card);border:3px solid var(--brand);box-shadow:0 0 0 4px var(--brand-l)}
+/* Toggle switch */
+.sw{
+  width:46px;height:26px;border-radius:13px;background:var(--fld);border:1px solid var(--ln);
+  position:relative;padding:0;flex:none;transition:background .2s;
+}
+.sw i{
+  position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+  background:var(--mu);transition:left .2s,background .2s;
+}
+.sw.on{background:var(--brand);border-color:var(--brand)}
+.sw.on i{left:22px;background:#fff}
+/* Active banner */
+.active-bar{
+  background:linear-gradient(135deg,#0f1f17,#163827);color:#fff;
+  border-radius:16px;padding:12px;margin-bottom:12px;border:1px solid #245a3d;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.active-bar p{color:#b7d9c6;font-size:11.5px}
+.prog{height:6px;background:var(--fld);border-radius:4px;overflow:hidden;margin:8px 0}
+.prog > i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .4s ease}
+/* Modal / Sheet */
+.backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:60;
+  display:flex;justify-content:center;align-items:flex-end;
+}
+.sheet{
+  width:100%;max-width:460px;max-height:84vh;overflow-y:auto;
+  background:var(--card);border-radius:24px 24px 0 0;padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px));
+  box-shadow:var(--sh-lg);border-top:1px solid var(--ln);animation:slideUp .18s ease-out;
+}
+@keyframes slideUp{from{transform:translateY(32px);opacity:.7}to{transform:translateY(0);opacity:1}}
+.handle{width:40px;height:4px;border-radius:2px;background:var(--ln);margin:0 auto 12px}
+/* Toast */
+#toast-root{
+  position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);z-index:80;pointer-events:none;max-width:90vw;
+}
+.toast{
+  background:#12241a;color:#fff;padding:10px 16px;border-radius:22px;font-size:12.5px;font-weight:600;
+  box-shadow:var(--sh-lg);text-align:center;border:1px solid rgba(255,255,255,.12);
+}
+:root[data-theme="dark"] .toast{background:#27b86f;color:#052112}
+/* Dots & Onboarding */
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--ln);transition:width .2s}
+.dots i.on{width:24px;background:var(--brand)}
+/* Stat box */
+.stat{background:var(--card);border:1px solid var(--ln);border-radius:15px;padding:11px;text-align:center}
+.stat b{display:block;font-size:17px;font-weight:800;color:var(--tx)}
+.stat small{font-size:10.5px;color:var(--mu)}
+/* Chat bubbles */
+.chat-box{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:6px 0}
+.bub{max-width:82%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.35}
+.bub.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+.bub.them{align-self:flex-start;background:var(--fld);color:var(--tx);border-bottom-left-radius:4px}
+.bub small{display:block;font-size:10px;opacity:.75;margin-top:2px}
+/* OTP Box */
+.otp-box{
+  display:inline-flex;align-items:center;gap:6px;background:var(--accent-l);color:#7c4a00;
+  border:1.5px dashed var(--accent);border-radius:12px;padding:6px 12px;font-weight:800;font-size:15px;letter-spacing:2px;
+}
+:root[data-theme="dark"] .otp-box{color:var(--accent)}
+/* Stars */
+.stars{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.stars button{background:none;border:0;font-size:32px;cursor:pointer;filter:grayscale(1);opacity:.45;transition:transform .1s}
+.stars button.on{filter:none;opacity:1;transform:scale(1.08)}
+.divider{height:1px;background:var(--ln);margin:10px 0}
+.tot{font-size:16.5px;font-weight:800}
+.empty{text-align:center;padding:30px 14px;color:var(--mu)}
+.empty .big{font-size:44px;margin-bottom:6px}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25);margin-right:4px}
+.off-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mu);margin-right:4px}
+.splash{
+  position:absolute;inset:0;z-index:90;background:linear-gradient(155deg,#066837,#0b8f4e 60%,#11a85d);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="hdr"></header>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+  <div id="modal-root"></div>
+</div>
+<div id="toast-root"></div>
+
+<script>
+/* =====================================================================
+   Townlink — Horowpothana All-in-One Super App (Single-File Prototype)
+===================================================================== */
+const APP_NAME = 'Townlink';
+const APP_MONO = 'TL';
+const STORAGE_KEY = 'townlink_horowpothana_v1';
+const DEMO_MODE_NOTE = true;
+
+// ------------- Translations (EN / Tamil / Sinhala)
+const I18N = {
+  en: {
+    tag: 'Horowpothana Super App',
+    whereTo: 'Where to in Horowpothana?',
+    home: 'Home', activity: 'Activity', cart: 'Cart', wallet: 'Wallet', profile: 'Profile',
+    deliveries: 'Jobs', active: 'Active', earnings: 'Earnings', orders: 'Orders', menu: 'Menu',
+    ride: 'Ride', rideSub: 'Tuk · Bike · Car',
+    food: 'Food', foodSub: 'Hotels & Kottu',
+    market: 'Market', marketSub: 'Groceries',
+    parcel: 'Flash', parcelSub: 'Send parcels',
+    pharmacy: 'Care', pharmacySub: 'Pharmacy',
+    offers: 'Offers', offersSub: 'Discounts',
+    popular: 'Popular near you', stores: 'Stores & Hotels', seeAll: 'See all',
+    searchItems: 'Search food, groceries, items...',
+    pickup: 'Pickup', dropoff: 'Dropoff', swap: 'Swap',
+    confirmRide: 'Confirm Ride', sendParcel: 'Send Flash Parcel',
+    cash: 'Cash', card: 'Card', walPay: 'Wallet',
+    online: 'ONLINE', offline: 'OFFLINE',
+    addToCart: 'Add to cart', proceedCheckout: 'Place Order',
+    noItems: 'Your cart is empty.',
+    track: 'Track Live', call: 'Call', wa: 'WhatsApp', chat: 'Chat', sos: 'SOS',
+    cancel: 'Cancel', demoNext: 'Demo: Next Step',
+    dark: 'Dark Mode', lang: 'Language', savedPlaces: 'Saved Places',
+    logout: 'Log Out', resetDemo: 'Reset Demo Data',
+    rateTitle: 'Rate your experience', submit: 'Submit',
+    otp: 'Ride OTP', payMethod: 'Payment method', promo: 'Promo code', apply: 'Apply',
+    tip: 'Driver tip', none: 'None', subtotal: 'Subtotal', deliveryFee: 'Delivery fee',
+    discount: 'Discount', total: 'Total', address: 'Delivery address / Landmark',
+    simDriver: 'Demo: Simulate Driver Accept',
+  },
+  ta: {
+    tag: 'ஹரோபத்தான சூப்பர் ஆப்',
+    whereTo: 'ஹரோபத்தானவில் எங்கே போகணும்?',
+    home: 'முகப்பு', activity: 'ஆர்டர்கள்', cart: 'கார்ட்', wallet: 'வாலட்', profile: 'சுயவிவரம்',
+    deliveries: 'பயணங்கள்', active: 'நடப்பது', earnings: 'வருமானம்', orders: 'ஆர்டர்கள்', menu: 'பொருட்கள்',
+    ride: 'ரைடு', rideSub: 'துக் · பைக் · கார்',
+    food: 'உணவு', foodSub: 'ஹோட்டல் & கொத்து',
+    market: 'மார்க்கெட்', marketSub: 'மளிகை',
+    parcel: 'பார்சல்', parcelSub: 'அனுப்பு',
+    pharmacy: 'மருந்து', pharmacySub: 'ஃபார்மசி',
+    offers: 'ஆஃபர்', offersSub: 'தள்ளுபடி',
+    popular: 'பிரபலமான பொருட்கள்', stores: 'கடைகள் & ஹோட்டல்கள்', seeAll: 'அனைத்தும்',
+    searchItems: 'உணவு, மளிகை தேடுங்கள்...',
+    pickup: 'ஏறும் இடம்', dropoff: 'இறங்கும் இடம்', swap: 'மாற்று',
+    confirmRide: 'ரைடு புக் செய்', sendParcel: 'பார்சல் அனுப்பு',
+    cash: 'ரொக்கம்', card: 'கார்ட்', walPay: 'வாலட்',
+    online: 'ஆன்லைன்', offline: 'ஆஃப்லைன்',
+    addToCart: 'கார்ட்டில் சேர்', proceedCheckout: 'ஆர்டர் செய்',
+    noItems: 'கார்ட்டில் பொருட்கள் இல்லை.',
+    track: 'லைவ் டிராக்', call: 'அழை', wa: 'வாட்ஸ்அப்', chat: 'மெசேஜ்', sos: 'அவசரம்',
+    cancel: 'ரத்து', demoNext: 'டெமோ: அடுத்த நிலை',
+    dark: 'டார்க் மோட்', lang: 'மொழி', savedPlaces: 'சேமித்த இடங்கள்',
+    logout: 'வெளியேறு', resetDemo: 'டெமோ டேட்டா மீட்டமை',
+    rateTitle: 'சேவையை மதிப்பிடுங்கள்', submit: 'சமர்ப்பி',
+    otp: 'ரைடு OTP', payMethod: 'கட்டண முறை', promo: 'ப்ரோமோ கோடு', apply: 'சேர்',
+    tip: 'டிரைவர் டிப்', none: 'இல்லை', subtotal: 'கூட்டுத்தொகை', deliveryFee: 'டெலிவரி கட்டணம்',
+    discount: 'தள்ளுபடி', total: 'மொத்தம்', address: 'முகவரி / அடையாளம்',
+    simDriver: 'டெமோ: டிரைவர் ஏற்கச் செய்',
+  },
+  si: {
+    tag: 'හොරොව්පොතාන සුපර් ඇප්',
+    whereTo: 'හොරොව්පොතානේ කොහෙටද යන්නේ?',
+    home: 'මුල් පිටුව', activity: 'ඇණවුම්', cart: 'කාර්ට්', wallet: 'වොලට්', profile: 'ගිණුම',
+    deliveries: 'ගමන්', active: 'සක්‍රිය', earnings: 'ආදායම', orders: 'ඇණවුම්', menu: 'භාණ්ඩ',
+    ride: 'රයිඩ්', rideSub: 'ත්‍රීවීල් · බයික් · කාර්',
+    food: 'කෑම', foodSub: 'හෝටල් & කොත්තු',
+    market: 'මාර්කට්', marketSub: 'සිල්ලර බඩු',
+    parcel: 'පාර්සල්', parcelSub: 'යවන්න',
+    pharmacy: 'ෆාමසි', pharmacySub: 'ඖෂධ',
+    offers: 'ඔෆර්ස්', offersSub: 'වට්ටම්',
+    popular: 'ජනප්‍රිය භාණ්ඩ', stores: 'කඩ සහ හෝටල්', seeAll: 'සියල්ල',
+    searchItems: 'කෑම, සිල්ලර බඩු සොයන්න...',
+    pickup: 'නගින තැන', dropoff: 'බසින තැන', swap: 'මාරු',
+    confirmRide: 'රයිඩ් බුක් කරන්න', sendParcel: 'පාර්සල් යවන්න',
+    cash: 'මුදල්', card: 'කාඩ්', walPay: 'වොලට්',
+    online: 'ඔන්ලයින්', offline: 'ඕෆ්ලයින්',
+    addToCart: 'කාර්ට් එකට එක් කරන්න', proceedCheckout: 'ඇණවුම් කරන්න',
+    noItems: 'කාර්ට් එක හිස්ය.',
+    track: 'ලයිව් ට්‍රැක්', call: 'ඇමතුම', wa: 'වට්ස්ඇප්', chat: 'චැට්', sos: 'හදිසි',
+    cancel: 'අවලංගු', demoNext: 'ඩෙමෝ: ඊළඟ පියවර',
+    dark: 'ඩාර්ක් මෝඩ්', lang: 'භාෂාව', savedPlaces: 'සුරැකි ස්ථාන',
+    logout: 'පිටවීම', resetDemo: 'ඩෙමෝ දත්ත මකන්න',
+    rateTitle: 'සේවාව අගයන්න', submit: 'යවන්න',
+    otp: 'රයිඩ් OTP', payMethod: 'ගෙවීමේ ක්‍රමය', promo: 'ප්‍රොමෝ කෝඩ්', apply: 'යොදන්න',
+    tip: 'ඩ්‍රයිවර් ටිප්', none: 'නැත', subtotal: 'මුළු එකතුව', deliveryFee: 'ඩෙලිවරි ගාස්තුව',
+    discount: 'වට්ටම', total: 'ගෙවිය යුතු මුදල', address: 'ලිපිනය / හඳුනාගැනීම',
+    simDriver: 'ඩෙමෝ: ඩ්‍රයිවර් බාරගන්න',
+  }
+};
+
+// ------------- Horowpothana Real Landmarks & Vector Map Graph (400 x 320)
+// Centered near 8.5527° N, 80.8265° E (Town Bus Stand / Main Junction)
+const LANDMARKS = [
+  {id:'bus', name:'Bus Stand / Main Junction', ta:'பஸ் ஸ்டாண்ட் / சந்தி', si:'බස් නැවතුම / ප්‍රධාන හන්දිය', x:186, y:162, ic:'🚌', node:'j_main'},
+  {id:'hosp', name:'Base Hospital', ta:'ஆஸ்பத்திரி', si:'මූලික රෝහල', x:230, y:136, ic:'🏥', node:'j_east1'},
+  {id:'pol', name:'Police Station', ta:'பொலிஸ் நிலையம்', si:'පොලිස් ස්ථානය', x:156, y:136, ic:'👮', node:'j_north1'},
+  {id:'ds', name:'Divisional Secretariat', ta:'பிரதேச செயலகம்', si:'ප්‍රාදේශීය ලේකම් කාර්යාලය', x:148, y:166, ic:'🏛️', node:'j_main'},
+  {id:'mkt', name:'Town Market & Banks', ta:'டவுன் மார்க்கெட்', si:'නගර වෙළඳපොළ', x:208, y:178, ic:'🏪', node:'j_main'},
+  {id:'sch', name:'Central College', ta:'மத்திய கல்லூரி', si:'මධ්‍ය මහා විද්‍යාලය', x:212, y:118, ic:'🏫', node:'j_north1'},
+  {id:'wewa', name:'Lotus Lake (Wewa)', ta:'குளம் (Lotus Lake)', si:'හොරොව්පොතාන වැව', x:152, y:214, ic:'💧', node:'j_wewa'},
+  {id:'mosq', name:'Town Mosque / Temple Area', ta:'பள்ளிவாசல் / கோவில்', si:'පල්ලිය / විහාරය අසල', x:176, y:194, ic:'🕌', node:'j_wewa'},
+  {id:'kaha', name:'Kahatagasdigiliya Rd (A12)', ta:'கஹடகாஸ்திகிலிய ரோடு', si:'කහටගස්දිගිලිය පාර (A12)', x:58, y:176, ic:'🛣️', node:'j_west'},
+  {id:'rath', name:'Rathmalgahawewa Rd', ta:'ரத்மல்கஹவெவ', si:'රත්මල්ගහවැව පාර', x:96, y:236, ic:'🏡', node:'j_sw'},
+  {id:'meda', name:'Medawachchiya Rd (B282)', ta:'மதவாச்சி ரோடு', si:'මැදවච්චිය පාර (B282)', x:62, y:88, ic:'🛣️', node:'j_nw'},
+  {id:'kebi', name:'Kebithigollewa Rd (A29)', ta:'கெபிதிகொல்லாவ ரோடு', si:'කැබිතිගොල්ලෑව පාර (A29)', x:196, y:74, ic:'🛣️', node:'j_north2'},
+  {id:'park', name:'National Park Gate', ta:'தேசிய பூங்கா', si:'ජාතික උද්‍යාන පිවිසුම', x:202, y:34, ic:'🐘', node:'j_park'},
+  {id:'yan', name:'Yan Oya Bridge', ta:'யான் ஓயா பாலம்', si:'යාන් ඔය පාලම', x:326, y:146, ic:'🌉', node:'j_yan'},
+  {id:'para', name:'Parangiyawadiya Jnc', ta:'பரங்கியாவாடியா', si:'පරංගියාවාඩිය හන්දිය', x:372, y:142, ic:'📍', node:'j_para'},
+  {id:'wela', name:'Welangahaulpatha', ta:'வெலங்கஹஉல்பத', si:'වැලන්ගහඋල්පත', x:286, y:232, ic:'🌴', node:'j_se'},
+  {id:'diya', name:'Diyatittawewa Rd', ta:'தியதித்தவெவ', si:'දියතිත්තවැව පාර', x:256, y:268, ic:'🌾', node:'j_se'},
+];
+
+const GRAPH_NODES = {
+  j_west:{x:58,y:176}, j_sw:{x:108,y:210}, j_midw:{x:126,y:168}, j_nw:{x:62,y:88},
+  j_main:{x:186,y:162}, j_north1:{x:189,y:126}, j_north2:{x:196,y:74}, j_park:{x:202,y:34},
+  j_wewa:{x:172,y:216}, j_south:{x:228,y:236}, j_se:{x:278,y:246},
+  j_east1:{x:236,y:156}, j_east2:{x:284,y:150}, j_yan:{x:326,y:146}, j_para:{x:372,y:142}
+};
+const GRAPH_EDGES = [
+  ['j_west','j_midw'], ['j_midw','j_main'], ['j_midw','j_nw'],
+  ['j_west','j_sw'], ['j_sw','j_wewa'], ['j_main','j_wewa'],
+  ['j_main','j_north1'], ['j_north1','j_north2'], ['j_north2','j_park'],
+  ['j_main','j_east1'], ['j_east1','j_east2'], ['j_east2','j_yan'], ['j_yan','j_para'],
+  ['j_wewa','j_south'], ['j_south','j_se'], ['j_south','j_east2'], ['j_se','j_yan'],
+  ['j_north1','j_east1']
+];
+const KM_PER_UNIT = 0.036; // Approx scale: Bus Stand -> Yan Oya ≈ 5 km, Bus Stand -> Hospital ≈ 1.8 km
+
+const VEHICLES = [
+  {id:'bike', name:'Bike', ta:'பைக்', si:'බයික්', ic:'🏍️', seats:1, base:80, perKm:45, speedKmMin:0.65, desc:'Quick solo rides'},
+  {id:'tuk', name:'Tuk-Tuk', ta:'துக்-துக்', si:'ත්‍රීවීල්', ic:'🛺', seats:3, base:120, perKm:85, speedKmMin:0.48, desc:"Horowpothana's favourite"},
+  {id:'car', name:'Car Flex', ta:'கார்', si:'කාර්', ic:'🚗', seats:4, base:260, perKm:135, speedKmMin:0.62, desc:'AC comfort'},
+  {id:'van', name:'Van Go', ta:'வேன்', si:'වෑන්', ic:'🚐', seats:7, base:420, perKm:180, speedKmMin:0.52, desc:'Family & town trips'},
+];
+
+const PROMOS = [
+  {code:'WELCOME100', type:'flat', val:100, min:400, scope:'food', title:'Rs. 100 off Food & Market', ta:'உணவு & மளிகையில் ரூ. 100 தள்ளுபடி', si:'කෑම & සිල්ලර බඩු වලින් රු. 100 වට්ටමක්', cls:''},
+  {code:'HPRIDE50', type:'flat', val:50, min:150, scope:'ride', title:'Rs. 50 off your next Ride', ta:'அடுத்த ரைடில் ரூ. 50 தள்ளுபடி', si:'ඊළඟ ගමනට රු. 50 වට්ටමක්', cls:'amb'},
+  {code:'FOOD10', type:'pct', val:10, min:500, max:250, scope:'food', title:'10% off Town Orders', ta:'டவுன் ஆர்டர்களுக்கு 10% தள்ளுபடி', si:'නගර ඇණවුම් වලට 10% වට්ටමක්', cls:'blu'},
+];
+
+const CATS = [
+  {id:'all', en:'All', ta:'அனைத்தும்', si:'සියල්ල', ic:'✨'},
+  {id:'food', en:'Food', ta:'உணவு', si:'කෑම', ic:'🍛'},
+  {id:'market', en:'Market', ta:'மளிகை', si:'සිල්ලර', ic:'🛒'},
+  {id:'bakery', en:'Bakery', ta:'பேக்கரி', si:'බේකරි', ic:'🥖'},
+  {id:'drinks', en:'Drinks', ta:'பானங்கள்', si:'බීම', ic:'🧃'},
+  {id:'pharmacy', en:'Care', ta:'மருந்து', si:'ෆාමසි', ic:'💊'},
+];
+
+const PARCEL_TYPES = [
+  {id:'doc', en:'Documents', ta:'ஆவணங்கள்', si:'ලියකියවිලි', ic:'📄', add:0},
+  {id:'food', en:'Food Box', ta:'உணவு பெட்டி', si:'කෑම පෙට්ටිය', ic:'🍱', add:40},
+  {id:'small', en:'Small Parcel', ta:'சிறிய பார்சல்', si:'කුඩා පාර්සලය', ic:'📦', add:70},
+  {id:'heavy', en:'Heavy (5-15kg)', ta:'பெரியது (5-15kg)', si:'බර (5-15kg)', ic:'🧳', add:180},
+];
+
+// ------------- Helpers
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => 'Rs. ' + Math.round(Number(n) || 0).toLocaleString('en-LK');
+const distUnits = (a, b) => Math.hypot((a.x || 0) - (b.x || 0), (a.y || 0) - (b.y || 0));
+const distKm = (a, b) => Math.max(0.3, distUnits(a, b) * KM_PER_UNIT);
+const uid = (p='x') => p + Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-3);
+const nowTime = () => new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+const lmById = id => LANDMARKS.find(l => l.id === id) || LANDMARKS[0];
+const vehById = id => VEHICLES.find(v => v.id === id) || VEHICLES[1];
+const t = k => (I18N[S.lang] && I18N[S.lang][k]) || I18N.en[k] || k;
+const tr = (en, ta, si) => S.lang === 'ta' ? ta : (S.lang === 'si' ? si : en);
+const lmName = l => l ? (S.lang === 'ta' ? l.ta : (S.lang === 'si' ? l.si : l.name)) : '';
+const langShort = () => S.lang === 'en' ? 'EN' : (S.lang === 'ta' ? 'தமிழ்' : 'සිං');
+const langBtns = () => `<div class="row" style="gap:4px">${[['en','EN'],['ta','தமிழ்'],['si','සිංහල']].map(([k,l])=>`<button class="chip ${S.lang===k?'on':''}" style="padding:5px 10px;font-size:11.5px" onclick="setLang('${k}')">${l}</button>`).join('')}</div>`;
+
+function nearestNode(pt){
+  let best = 'j_main', bd = 1e9;
+  for (const [k, n] of Object.entries(GRAPH_NODES)) {
+    const d = distUnits(pt, n);
+    if (d < bd) { bd = d; best = k; }
+  }
+  return best;
+}
+
+// Road-aware shortest path (Dijkstra over GRAPH_NODES)
+function routeBetween(fromPt, toPt){
+  const start = nearestNode(fromPt), goal = nearestNode(toPt);
+  if (start === goal) return [ {x:fromPt.x, y:fromPt.y}, {x:toPt.x, y:toPt.y} ];
+  const adj = {};
+  for (const k of Object.keys(GRAPH_NODES)) adj[k] = [];
+  for (const [a, b] of GRAPH_EDGES) {
+    const w = distUnits(GRAPH_NODES[a], GRAPH_NODES[b]);
+    adj[a].push([b, w]); adj[b].push([a, w]);
+  }
+  const dist = {}, prev = {}, vis = new Set();
+  for (const k of Object.keys(GRAPH_NODES)) dist[k] = 1e9;
+  dist[start] = 0;
+  while (vis.size < Object.keys(GRAPH_NODES).length) {
+    let u = null, bu = 1e9;
+    for (const [k, v] of Object.entries(dist)) if (!vis.has(k) && v < bu) { bu = v; u = k; }
+    if (!u || u === goal) break;
+    vis.add(u);
+    for (const [v, w] of adj[u]) {
+      if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; }
+    }
+  }
+  const pts = [];
+  let cur = goal;
+  while (cur) { pts.unshift({...GRAPH_NODES[cur]}); cur = prev[cur]; }
+  return [ {x:fromPt.x, y:fromPt.y}, ...pts, {x:toPt.x, y:toPt.y} ];
+}
+
+function pathLenUnits(pts){
+  if (!pts || pts.length < 2) return 0;
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) total += distUnits(pts[i-1], pts[i]);
+  return total;
+}
+
+function pathLenKm(pts){
+  return Math.max(0.3, pathLenUnits(pts) * KM_PER_UNIT);
+}
+
+function samplePath(pts, frac){
+  if (!pts || !pts.length) return {x:186, y:162, ang:0};
+  if (pts.length === 1) return {x:pts[0].x, y:pts[0].y, ang:0};
+  const f = Math.max(0, Math.min(1, frac));
+  const L = pathLenUnits(pts);
+  if (!L) return {x:pts[0].x, y:pts[0].y, ang:0};
+  let target = L * f;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i-1], b = pts[i], s = distUnits(a, b);
+    if (target <= s || i === pts.length - 1) {
+      const r = s ? Math.min(1, target / s) : 1;
+      return {
+        x: a.x + (b.x - a.x) * r,
+        y: a.y + (b.y - a.y) * r,
+        ang: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI
+      };
+    }
+    target -= s;
+  }
+  return {x:pts[pts.length-1].x, y:pts[pts.length-1].y, ang:0};
+}
+
+function splitPath(pts, frac){
+  if (!pts || pts.length < 2) return {done:[], left:pts||[]};
+  const f = Math.max(0, Math.min(1, frac));
+  const L = pathLenUnits(pts);
+  let target = L * f;
+  const done = [pts[0]], left = [];
+  let cut = false;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i-1], b = pts[i], s = distUnits(a, b);
+    if (!cut && target <= s) {
+      const r = s ? Math.min(1, target / s) : 1;
+      const m = {x:a.x+(b.x-a.x)*r, y:a.y+(b.y-a.y)*r};
+      done.push(m); left.push(m, b); cut = true;
+    } else if (!cut) {
+      done.push(b); target -= s;
+    } else {
+      left.push(b);
+    }
+  }
+  if (!cut) left.push(pts[pts.length-1]);
+  return {done, left};
+}
+
+function calcRideFare(vehId, km, promoCode){
+  const v = vehById(vehId);
+  const base = Math.round((v.base + km * v.perKm) / 10) * 10;
+  let disc = 0;
+  if (promoCode) {
+    const pr = PROMOS.find(p => p.code === promoCode.toUpperCase() && (p.scope === 'ride' || p.scope === 'all'));
+    if (pr && base >= pr.min) {
+      disc = pr.type === 'pct' ? Math.min(pr.max || 9999, Math.round(base * pr.val / 100)) : pr.val;
+    }
+  }
+  return {base, disc, total: Math.max(50, base - disc), etaMin: Math.max(3, Math.round(km / v.speedKmMin))};
+}
+
+function defaultState(){
+  return {
+    splash: true,
+    obOn: true,
+    ob: 0,
+    lang: 'en',
+    theme: matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    meId: null,
+    mode: 'login',
+    rolePick: 'customer',
+    pendId: null,
+    tab: 'home',
+    storeId: null,
+    prodId: null,
+    dq: 1,
+    selOpt: 0,
+    itemNote: '',
+    q: '',
+    cat: 'all',
+    trackId: null,
+    doneIds: [],
+    mapZoom: 1,
+    mapPickTarget: 'drop', // 'pickup' | 'drop' | 'cust' | 'driver' | 'store'
+    ride: {
+      pickupId: 'bus', dropId: 'hosp',
+      pickup: {x:186, y:162, name:'Bus Stand / Main Junction'},
+      drop: {x:230, y:136, name:'Base Hospital'},
+      veh: 'tuk', pay: 'cash', promo: '', schedule: 'now', schedTime: ''
+    },
+    parcel: {
+      pickup: {x:186, y:162, name:'Bus Stand / Main Junction'},
+      drop: {x:326, y:146, name:'Yan Oya Bridge'},
+      recName: '', recPhone: '', type: 'small', veh: 'bike', pay: 'cash', note: ''
+    },
+    custLoc: {x:208, y:178, name:'Town Market & Banks'},
+    custAddr: 'Near Clock Tower, Main Street, Horowpothana',
+    cart: [], // [{pid, q, opt, note}]
+    cartPay: 'cash',
+    cartPromo: '',
+    cartTip: 0,
+    savedPlaces: [
+      {id:'sp1', label:'Home', ic:'🏠', x:152, y:214, name:'Lotus Lake (Wewa)'},
+      {id:'sp2', label:'Town', ic:'🚌', x:186, y:162, name:'Bus Stand / Main Junction'},
+      {id:'sp3', label:'Hospital', ic:'🏥', x:230, y:136, name:'Base Hospital'},
+    ],
+    accounts: [
+      {id:'c1', name:'Demo Customer', role:'customer', phone:'94771112233', pw:'1234', wallet:1500, points:120, rating:4.9, ratings:18},
+      {id:'s1', name:'Horowpothana Spicy Kitchen', role:'store', storeType:'food', area:'Main Street, Town', phone:'94771234567', pw:'1234', pos:{x:194,y:168}, open:true, rating:4.8, ratings:94, prepMin:20, banner:'🍛'},
+      {id:'s2', name:'Town Super Market', role:'store', storeType:'market', area:'Market Rd, Horowpothana', phone:'94771234568', pw:'1234', pos:{x:208,y:178}, open:true, rating:4.7, ratings:68, prepMin:15, banner:'🛒'},
+      {id:'s3', name:'City Fresh Bakery', role:'store', storeType:'bakery', area:'Hospital Junction', phone:'94771234569', pw:'1234', pos:{x:220,y:152}, open:true, rating:4.9, ratings:52, prepMin:12, banner:'🥖'},
+      {id:'s4', name:'Lanka Care Pharmacy', role:'store', storeType:'pharmacy', area:'Police Station Rd', phone:'94771234570', pw:'1234', pos:{x:164,y:146}, open:true, rating:4.8, ratings:41, prepMin:10, banner:'💊'},
+      {id:'d1', name:'Nuwan (Tuk)', role:'driver', veh:'tuk', plate:'NP ABJ-4521', phone:'94772221101', pw:'1234', pos:{x:176,y:160}, online:true, rating:4.9, ratings:142, wallet:3200, earnings:1850, trips:7},
+      {id:'d2', name:'Rizan (Bike)', role:'driver', veh:'bike', plate:'NC BCR-7780', phone:'94772221102', pw:'1234', pos:{x:202,y:172}, online:true, rating:4.8, ratings:89, wallet:1400, earnings:920, trips:5},
+      {id:'d3', name:'Kamal (Car)', role:'driver', veh:'car', plate:'NC CAH-2190', phone:'94772221103', pw:'1234', pos:{x:150,y:172}, online:true, rating:4.9, ratings:64, wallet:5400, earnings:2600, trips:3},
+      {id:'d4', name:'Sajith (Van)', role:'driver', veh:'van', plate:'NP PA-6012', phone:'94772221104', pw:'1234', pos:{x:236,y:154}, online:true, rating:4.7, ratings:38, wallet:4100, earnings:1900, trips:2},
+    ],
+    products: [
+      {id:'p1', store:'s1', name:'Chicken Kottu', price:850, unit:'1 pack', emoji:'🍲', cat:'food', inStock:true, opts:['Normal', 'Full (+Rs. 300)', 'Extra Cheese (+Rs. 250)']},
+      {id:'p2', store:'s1', name:'Rice & Curry (Chicken)', price:520, unit:'1 plate', emoji:'🍛', cat:'food', inStock:true, opts:['Normal', 'Spicy', 'Large (+Rs. 150)']},
+      {id:'p3', store:'s1', name:'Egg Fried Rice', price:750, unit:'1 pack', emoji:'🍚', cat:'food', inStock:true, opts:['Regular', 'Devilled Side (+Rs. 350)']},
+      {id:'p4', store:'s1', name:'Fresh Lime Juice', price:250, unit:'350 ml', emoji:'🧃', cat:'drinks', inStock:true, opts:['Less Sugar', 'Normal', 'Mint (+Rs. 50)']},
+      {id:'p5', store:'s2', name:'Samba Rice', price:1180, unit:'5 kg', emoji:'🌾', cat:'market', inStock:true, opts:['5 kg', '10 kg (+Rs. 1150)']},
+      {id:'p6', store:'s2', name:'Fresh Milk', price:480, unit:'1 L', emoji:'🥛', cat:'market', inStock:true, opts:['Full Cream', 'Low Fat']},
+      {id:'p7', store:'s2', name:'Red Apples', price:950, unit:'1 kg', emoji:'🍎', cat:'market', inStock:true, opts:['1 kg', '500 g (-Rs. 450)']},
+      {id:'p8', store:'s2', name:'Farm Eggs', price:490, unit:'10 pcs', emoji:'🥚', cat:'market', inStock:true, opts:['10 pcs', '20 pcs (+Rs. 480)']},
+      {id:'p9', store:'s2', name:'Fresh Vegetables Pack', price:650, unit:'1.5 kg mix', emoji:'🥬', cat:'market', inStock:true, opts:['Standard Mix', 'Curry Leaves+ (+Rs. 80)']},
+      {id:'p10', store:'s3', name:'Roast Paan & Fish Buns', price:420, unit:'Combo', emoji:'🥖', cat:'bakery', inStock:true, opts:['4 pcs Combo', '6 pcs (+Rs. 180)']},
+      {id:'p11', store:'s3', name:'Chocolate Cake Slice', price:360, unit:'1 slice', emoji:'🍰', cat:'bakery', inStock:true, opts:['Single', 'Double (+Rs. 320)']},
+      {id:'p12', store:'s3', name:'Iced Milo Shake', price:380, unit:'300 ml', emoji:'🥤', cat:'drinks', inStock:true, opts:['Chilled', 'Extra Milo (+Rs. 80)']},
+      {id:'p13', store:'s4', name:'Paracetamol 500mg', price:140, unit:'10 tabs', emoji:'💊', cat:'pharmacy', inStock:true, opts:['1 Strip', '2 Strips (+Rs. 130)']},
+      {id:'p14', store:'s4', name:'ORS Hydration Pack', price:260, unit:'4 sachets', emoji:'🩺', cat:'pharmacy', inStock:true, opts:['Orange', 'Plain']},
+      {id:'p15', store:'s4', name:'First Aid Essentials', price:890, unit:'1 kit', emoji:'🩹', cat:'pharmacy', inStock:true, opts:['Mini Kit', 'Family Kit (+Rs. 450)']},
+    ],
+    // Unified jobs array for Rides, Food/Market/Pharmacy Orders, and Flash Parcels
+    // Status codes:
+    //  ride:   0=searching, 1=driver_to_pickup, 2=arrived, 3=on_trip, 4=completed, 9=cancelled
+    //  order:  0=placed, 1=preparing, 2=ready_waiting_driver, 3=picked_up_on_way, 4=delivered, 9=cancelled
+    //  parcel: 0=searching, 1=to_pickup, 2=picked_up, 3=on_way, 4=delivered, 9=cancelled
+    jobs: [],
+    walletTx: [
+      {id:'tx1', uid:'c1', title:'Welcome Bonus Credit', amt:1500, type:'in', time:'Today'}
+    ],
+    notifs: [
+      {id:'n1', uid:'c1', text:'Welcome to Horowpothana Super App! Use HPRIDE50 for Rs. 50 off your first ride.', time:'Now', read:false}
+    ],
+    jobSeq: 1001,
+    actFilter: 'all',
+    driverTab: 'jobs', // jobs | active | earnings | profile
+    storeTab: 'orders', // orders | menu | profile
+    toast: '',
+    chatId: null,
+    ratingId: null,
+    rateStars: 5,
+    modal: null // null | 'notifs' | 'places' | 'locpick' | 'sos' | 'editprod'
+  };
+}
+
+let S = loadState();
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const d = defaultState();
+    // Merge top-level safely so new fields exist after updates
+    const merged = {...d, ...parsed, splash:false};
+    if (!Array.isArray(merged.accounts) || !merged.accounts.length) merged.accounts = d.accounts;
+    if (!Array.isArray(merged.products)) merged.products = d.products;
+    if (!Array.isArray(merged.jobs)) merged.jobs = [];
+    if (!Array.isArray(merged.cart)) merged.cart = [];
+    if (!Array.isArray(merged.walletTx)) merged.walletTx = [];
+    if (!Array.isArray(merged.notifs)) merged.notifs = [];
+    if (!Array.isArray(merged.savedPlaces)) merged.savedPlaces = d.savedPlaces;
+    return merged;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+// Cross-tab live sync (Customer in Tab 1 <-> Driver/Store in Tab 2!)
+window.addEventListener('storage', e => {
+  if (e.key === STORAGE_KEY && e.newValue) {
+    try {
+      const incoming = JSON.parse(e.newValue);
+      const keepMe = S.meId, keepTab = S.tab, keepTrack = S.trackId, keepModal = S.modal;
+      S = {...S, ...incoming, meId:keepMe, tab:keepTab, trackId:keepTrack, modal:keepModal, splash:false};
+      if (S.tab !== 'track' && !['search','ride','parcel'].includes(S.tab)) draw();
+      else if (S.tab === 'track') updateTrackLive();
+    } catch (_) {}
+  }
+});
+
+const me = () => S.accounts.find(a => a.id === S.meId) || null;
+const acc = id => S.accounts.find(a => a.id === id) || null;
+const prod = id => S.products.find(p => p.id === id) || null;
+const jobById = id => S.jobs.find(j => j.id === id) || null;
+
+// Toast (never calls full draw() — safe while typing!)
+let toastTimer = null;
+function say(msg){
+  const root = $('toast-root');
+  if (!root) return;
+  root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2400);
+}
+
+function addNotif(targetUid, text){
+  S.notifs.unshift({id:uid('n'), uid:targetUid, text, time:nowTime(), read:false});
+  if (S.notifs.length > 40) S.notifs.length = 40;
+}
+
+function addWalletTx(userId, title, amt, type){
+  const u = acc(userId);
+  if (!u) return false;
+  if (type === 'out') {
+    if ((u.wallet || 0) < amt) return false;
+    u.wallet -= amt;
+  } else {
+    u.wallet = (u.wallet || 0) + amt;
+  }
+  S.walletTx.unshift({id:uid('tx'), uid:userId, title, amt, type, time:nowTime()});
+  return true;
+}
+
+function applyTheme(){
+  document.documentElement.dataset.theme = S.theme === 'dark' ? 'dark' : 'light';
+}
+
+function toggleTheme(){
+  S.theme = S.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(); save(); draw();
+}
+
+function setLang(l){
+  if (!['en','ta','si'].includes(l)) return;
+  S.lang = l;
+  save(); draw();
+}
+
+function toggleLang(){
+  const order = ['en','ta','si'];
+  S.lang = order[(order.indexOf(S.lang) + 1) % order.length];
+  save(); draw();
+}
+
+function parseOptDelta(optStr){
+  if (!optStr) return 0;
+  const plus = optStr.match(/\+Rs\.\s*(\d+)/i);
+  if (plus) return parseInt(plus[1], 10);
+  const minus = optStr.match(/-Rs\.\s*(\d+)/i);
+  if (minus) return -parseInt(minus[1], 10);
+  return 0;
+}
+
+function itemUnitPrice(p, optStr){
+  return Math.max(10, (Number(p.price) || 0) + parseOptDelta(optStr));
+}
+
+function cleanOrphanCart(){
+  S.cart = S.cart.filter(c => prod(c.pid) && acc(prod(c.pid).store));
+}
+
+function go(tab){
+  S.tab = tab;
+  S.storeId = null;
+  S.prodId = null;
+  S.modal = null;
+  if (tab === 'ride') S.mapPickTarget = 'drop';
+  if (tab === 'parcel') S.mapPickTarget = 'drop';
+  if (tab === 'cart') S.mapPickTarget = 'cust';
+  save(); draw();
+  const m = $('main'); if (m) m.scrollTop = 0;
+}
+
+function fullLogout(){
+  S.meId = null;
+  S.pendId = null;
+  S.mode = 'login';
+  S.tab = 'home';
+  S.storeId = null;
+  S.prodId = null;
+  S.dq = 1;
+  S.selOpt = 0;
+  S.itemNote = '';
+  S.q = '';
+  S.cat = 'all';
+  S.trackId = null;
+  S.doneIds = [];
+  S.cart = [];
+  S.cartPromo = '';
+  S.cartTip = 0;
+  S.modal = null;
+  S.chatId = null;
+  S.ratingId = null;
+  save(); draw();
+}
+
+function resetDemo(){
+  if (!confirm(tr('Reset all demo data, orders, and accounts?', 'எல்லா டெமோ டேட்டாவையும் மீட்டமைக்கவா?', 'සියලු ඩෙමෝ දත්ත, ඇණවුම් සහ ගිණුම් මකන්නද?'))) return;
+  localStorage.removeItem(STORAGE_KEY);
+  S = defaultState();
+  S.splash = false;
+  S.obOn = false;
+  applyTheme(); save(); draw();
+  say(tr('Demo data reset', 'டெமோ டேட்டா மீட்டமைக்கப்பட்டது', 'ඩෙමෝ දත්ත යළි සකසන ලදී'));
+}
+
+// ------------- SVG Interactive Horowpothana Vector Map
+function renderMap({
+  id='map-svg', pickup=null, drop=null, driver=null, stores=[], drivers=[], path=null,
+  progress=0, pickMode=null, showLandmarks=true, compact=false, edge=false, overlayTop='', overlayBot=''
+}){
+  const z = Math.max(1, Math.min(2.2, S.mapZoom || 1));
+  const cx = 200, cy = 160;
+  const vw = 400 / z, vh = 320 / z;
+  const vx = Math.max(0, Math.min(400 - vw, cx - vw/2));
+  const vy = Math.max(0, Math.min(320 - vh, cy - vh/2));
+
+  const ptStr = arr => arr.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const split = path && path.length >= 2 ? splitPath(path, progress) : {done:[], left:[]};
+
+  // Roads
+  const hwyA12 = '0,180 58,176 126,168 186,162 236,156 284,150 326,146 400,140';
+  const hwyA29 = '186,162 189,126 196,74 202,34 205,0';
+  const hwyB282 = '126,168 92,126 62,88 22,42 0,18';
+  const rdSouth = '186,162 172,216 228,236 278,246 310,275';
+  const rdLoop = '58,176 108,210 172,216';
+  const rdEastS = '228,236 266,192 284,150';
+  const rdNE = '189,126 236,156';
+  const rdSE = '278,246 326,146';
+
+  const landmarkSvg = showLandmarks ? LANDMARKS.map(l => `
+    <g class="lm-pin" style="cursor:pointer" onclick="event.stopPropagation();onPickLandmark('${l.id}')">
+      <circle cx="${l.x}" cy="${l.y}" r="${compact?4:5.5}" fill="var(--card)" stroke="var(--brand)" stroke-width="1.2"/>
+      ${!compact ? `<text x="${l.x}" y="${l.y + 11.5}" font-size="6.8" font-weight="700" text-anchor="middle" fill="var(--map-lbl)" paint-order="stroke" stroke="var(--map-bg)" stroke-width="2.2">${esc(l.name.split(' /')[0].split(' (')[0])}</text>` : ''}
+    </g>
+  `).join('') : '';
+
+  const storesSvg = stores.map(s => `
+    <g>
+      <circle cx="${s.pos.x}" cy="${s.pos.y}" r="8" fill="var(--card)" stroke="var(--brand)" stroke-width="1.5"/>
+      <text x="${s.pos.x}" y="${s.pos.y+1}" font-size="9" text-anchor="middle" dominant-baseline="central">${esc(s.banner||'🏪')}</text>
+    </g>
+  `).join('');
+
+  const driversSvg = drivers.map(d => {
+    const ic = vehById(d.veh).ic;
+    return `<g>
+      <circle cx="${d.pos.x}" cy="${d.pos.y}" r="8.5" fill="var(--accent-l)" stroke="var(--accent)" stroke-width="1.4"/>
+      <text x="${d.pos.x}" y="${d.pos.y+.8}" font-size="9.5" text-anchor="middle" dominant-baseline="central">${ic}</text>
+    </g>`;
+  }).join('');
+
+  const routeSvg = path && path.length >= 2 ? `
+    <polyline id="${id}-route-bg" points="${ptStr(path)}" fill="none" stroke="var(--brand-d)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
+    <polyline id="${id}-route-done" points="${ptStr(split.done)}" fill="none" stroke="var(--mu)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+    <polyline id="${id}-route-left" class="route-dash" points="${ptStr(split.left)}" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  ` : '';
+
+  const pickupSvg = pickup ? `
+    <g id="${id}-pickup">
+      <circle cx="${pickup.x}" cy="${pickup.y}" r="10" fill="rgba(11,143,78,.22)"/>
+      <circle cx="${pickup.x}" cy="${pickup.y}" r="6" fill="var(--brand)" stroke="#fff" stroke-width="2"/>
+    </g>` : '';
+
+  const dropSvg = drop ? `
+    <g id="${id}-drop">
+      <circle cx="${drop.x}" cy="${drop.y}" r="10" fill="rgba(220,38,38,.2)"/>
+      <path d="M${drop.x} ${drop.y+1} C${drop.x-6} ${drop.y-5},${drop.x-6} ${drop.y-12},${drop.x} ${drop.y-12} C${drop.x+6} ${drop.y-12},${drop.x+6} ${drop.y-5},${drop.x} ${drop.y+1} Z" fill="var(--red)" stroke="#fff" stroke-width="1.3"/>
+      <circle cx="${drop.x}" cy="${drop.y-7.5}" r="2" fill="#fff"/>
+    </g>` : '';
+
+  const pulseSvg = (pickup && progress === 0 && !driver) ? `<circle class="pulse-ring" cx="${pickup.x}" cy="${pickup.y}" r="8" fill="none" stroke="var(--brand)" stroke-width="2"/>` : '';
+
+  const driverSvg = driver ? `
+    <g id="${id}-driver" transform="translate(${driver.x.toFixed(1)},${driver.y.toFixed(1)})">
+      <circle r="11" fill="var(--card)" stroke="var(--brand)" stroke-width="2.2"/>
+      <text y=".8" font-size="11.5" text-anchor="middle" dominant-baseline="central">${esc(driver.ic||'🛺')}</text>
+    </g>` : '';
+
+  const pickHandler = pickMode ? `onclick="onMapTap(event,'${pickMode}')"` : '';
+
+  return `<div class="map-wrap ${edge?'edge':''}">
+    <svg id="${id}" class="map-svg" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" role="img" aria-label="Horowpothana interactive map" ${pickHandler} style="${pickMode?'cursor:crosshair':''}">
+      <!-- Background & Zones -->
+      <rect width="400" height="320" fill="var(--map-bg)"/>
+      <!-- Horowpothana National Park forest north -->
+      <path d="M120,0 L400,0 L400,92 C350,104 310,82 270,84 C230,86 210,74 170,76 C140,78 130,45 120,0 Z" fill="var(--map-park)"/>
+      <text x="292" y="34" font-size="8" font-weight="700" fill="var(--brand-d)" opacity=".65" text-anchor="middle">Horowpothana National Park</text>
+      <!-- Town blocks -->
+      <rect x="164" y="140" width="22" height="16" rx="3" fill="var(--map-lane)" opacity=".6"/>
+      <rect x="196" y="138" width="24" height="14" rx="3" fill="var(--map-lane)" opacity=".6"/>
+      <rect x="192" y="170" width="26" height="18" rx="3" fill="var(--map-lane)" opacity=".6"/>
+      <rect x="148" y="170" width="28" height="14" rx="3" fill="var(--map-lane)" opacity=".6"/>
+      <rect x="234" y="166" width="22" height="16" rx="3" fill="var(--map-lane)" opacity=".6"/>
+      <!-- Horowpothana Wewa / Lotus Lake -->
+      <path d="M122,202 C112,216 122,238 144,242 C164,245 170,226 164,210 C158,196 132,190 122,202 Z" fill="var(--map-water)" stroke="#88c7e3" stroke-width="1"/>
+      <text x="141" y="223" font-size="6.5" font-weight="700" fill="#1e6285" text-anchor="middle">Wewa</text>
+      <!-- Yan Oya River -->
+      <path d="M342,0 C338,54 334,104 326,148 C318,198 310,256 296,320" fill="none" stroke="var(--map-water)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M342,0 C338,54 334,104 326,148 C318,198 310,256 296,320" fill="none" stroke="#88c7e3" stroke-width="1" stroke-dasharray="6 5" opacity=".7"/>
+      <text x="320" y="286" font-size="7" font-weight="700" fill="#1e6285" transform="rotate(-77 320 286)">Yan Oya</text>
+      <!-- Secondary roads -->
+      <polyline points="${rdLoop}" fill="none" stroke="var(--map-road)" stroke-width="4" stroke-linecap="round"/>
+      <polyline points="${rdEastS}" fill="none" stroke="var(--map-road)" stroke-width="4" stroke-linecap="round"/>
+      <polyline points="${rdNE}" fill="none" stroke="var(--map-road)" stroke-width="3.5" stroke-linecap="round"/>
+      <polyline points="${rdSE}" fill="none" stroke="var(--map-road)" stroke-width="3.5" stroke-linecap="round"/>
+      <polyline points="${rdSouth}" fill="none" stroke="var(--map-road)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Main Highways -->
+      <polyline points="${hwyB282}" fill="none" stroke="var(--map-road)" stroke-width="6.5" stroke-linecap="round"/>
+      <polyline points="${hwyA29}" fill="none" stroke="var(--map-hwy)" stroke-width="7.5" stroke-linecap="round"/>
+      <polyline points="${hwyA12}" fill="none" stroke="var(--map-hwy)" stroke-width="8.5" stroke-linecap="round"/>
+      <polyline points="${hwyA12}" fill="none" stroke="#c89a2b" stroke-width=".9" stroke-dasharray="4 4" opacity=".6"/>
+      <!-- Town junction roundabout -->
+      <circle cx="186" cy="162" r="7.5" fill="var(--map-hwy)" stroke="#c89a2b" stroke-width="1.2"/>
+      <!-- Highway badges -->
+      <g transform="translate(26,184)"><rect x="-12" y="-6" width="24" height="11" rx="3" fill="#0b8f4e"/><text font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">A12</text></g>
+      <g transform="translate(178,56)"><rect x="-12" y="-6" width="24" height="11" rx="3" fill="#0b8f4e"/><text font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">A29</text></g>
+      <g transform="translate(46,74)"><rect x="-14" y="-6" width="28" height="11" rx="3" fill="#475569"/><text font-size="6.5" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central">B282</text></g>
+      <!-- Edge direction labels -->
+      <text x="10" y="164" font-size="6.2" font-weight="700" fill="var(--mu)">← Anuradhapura</text>
+      <text x="392" y="131" font-size="6.2" font-weight="700" fill="var(--mu)" text-anchor="end">Trincomalee →</text>
+      <text x="208" y="11" font-size="6.2" font-weight="700" fill="var(--mu)">Kebithigollewa ↑</text>
+      <!-- Route & Markers -->
+      ${landmarkSvg}
+      ${routeSvg}
+      ${storesSvg}
+      ${driversSvg}
+      ${pulseSvg}
+      ${pickupSvg}
+      ${dropSvg}
+      ${driverSvg}
+    </svg>
+    ${overlayTop ? `<div class="map-overlay-top">${overlayTop}</div>` : ''}
+    ${overlayBot ? `<div class="map-overlay-bot">${overlayBot}</div>` : ''}
+  </div>`;
+}
+
+function zoomMap(d){
+  S.mapZoom = Math.max(1, Math.min(2.2, (S.mapZoom || 1) + d));
+  draw();
+}
+
+function onMapTap(e, mode){
+  const svg = e.currentTarget;
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX; pt.y = e.clientY;
+  const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const x = Math.max(12, Math.min(388, loc.x));
+  const y = Math.max(14, Math.min(306, loc.y));
+  // Snap label to nearest Horowpothana landmark
+  let nearest = LANDMARKS[0], nd = 1e9;
+  for (const l of LANDMARKS) {
+    const d = distUnits({x, y}, l);
+    if (d < nd) { nd = d; nearest = l; }
+  }
+  const label = nd < 22 ? nearest.name : `Near ${nearest.name.split(' /')[0]}`;
+  applyPickedPoint(mode, {x, y, name: label});
+}
+
+function onPickLandmark(lid){
+  const l = lmById(lid);
+  const mode = (S.tab === 'ride' || S.tab === 'parcel') ? S.mapPickTarget
+             : (S.tab === 'cart' ? 'cust'
+             : (S.modal === 'locpick' ? 'cust'
+             : (me() && me().role === 'driver' ? 'driver'
+             : (me() && me().role === 'store' ? 'store' : null))));
+  if (!mode) return;
+  applyPickedPoint(mode, {x:l.x, y:l.y, name:l.name});
+}
+
+function applyPickedPoint(mode, point){
+  if (mode === 'pickup') {
+    if (S.tab === 'parcel') S.parcel.pickup = point;
+    else S.ride.pickup = point;
+    say(`${t('pickup')}: ${point.name}`);
+  } else if (mode === 'drop') {
+    if (S.tab === 'parcel') S.parcel.drop = point;
+    else S.ride.drop = point;
+    say(`${t('dropoff')}: ${point.name}`);
+  } else if (mode === 'cust') {
+    S.custLoc = point;
+    S.custAddr = point.name + ', Horowpothana';
+    say(`Location: ${point.name}`);
+    if (S.modal === 'locpick') S.modal = null;
+  } else if (mode === 'driver') {
+    const u = me(); if (u) u.pos = {x:point.x, y:point.y};
+    say(`Driver pin: ${point.name}`);
+  } else if (mode === 'store') {
+    const u = me(); if (u) u.pos = {x:point.x, y:point.y};
+    say(`Store pin: ${point.name}`);
+  }
+  save(); draw();
+}
+
+// ------------- Splash & Onboarding & Auth
+function renderSplash(){
+  return `<div class="splash" onclick="S.splash=false;draw()">
+    <div style="font-size:66px;margin-bottom:8px">🛺</div>
+    <h1 style="font-size:38px;letter-spacing:-1px">${esc(APP_NAME)}</h1>
+    <p style="color:rgba(255,255,255,.88);font-size:14px;margin-top:4px">${esc(t('tag'))}</p>
+    <p style="color:rgba(255,255,255,.72);font-size:12px;margin-top:18px">Rides · Food · Market · Flash Parcel</p>
+  </div>`;
+}
+
+function renderOnboarding(){
+  const slides = [
+    ['🛺🚗🏍️',
+      tr('Instant Local Rides','உடனடி ரைடு புக்கிங்','ඉක්මන් ගමන් පහසුකම්'),
+      tr('Book Tuk-Tuk, Bike, Car or Van across Horowpothana with clear LKR fares & OTP safety.','ஹரோபத்தான எங்கும் துக்-துக், பைக், கார் மற்றும் வேன் நிமிடங்களில்.','හොරොව්පොතාන පුරා ත්‍රීවීල්, බයික්, කාර් හෝ වෑන් පැහැදිලි ගාස්තු හා OTP ආරක්ෂාව සමඟ.')],
+    ['🍛🛒📦',
+      tr('Food, Market & Flash','உணவு, மளிகை & பார்சல்','කෑම, සිල්ලර සහ පාර්සල්'),
+      tr('Order from local kitchens, supermarkets & pharmacies or send Flash parcels across town.','உங்கள் ஊர் ஹோட்டல்கள், மளிகை கடைகள், மருந்தகம் மற்றும் பார்சல் சேவை ஒரே ஆப்பில்.','ඔබේ නගරයේ හෝටල්, සිල්ලර කඩ, ෆාමසි හෝ පාර්සල් සේවා එකම ඇප් එකකින්.')],
+    ['🗺️📍💬',
+      tr('Live Track & Local Partners','நேரடி டிராக்கிங் & பாதுகாப்பு','ලයිව් ට්‍රැක් සහ දේශීය හවුල්කරුවන්'),
+      tr('Track live routes on the Horowpothana map, chat directly, and switch between Customer, Driver & Store roles.','பயணத்தையும் ஆர்டரையும் நேரடியாக மேப்பில் பாருங்கள் — வாடிக்கையாளர், டிரைவர், கடை மூவருக்கும்!','හොරොව්පොතාන සිතියමේ සජීවීව මාර්ගය බලන්න, කෙලින්ම චැට් කරන්න — පාරිභෝගික, ඩ්‍රයිවර් සහ කඩ සැමට!')],
+  ];
+  const [ic, title, desc] = slides[S.ob] || slides[0];
+  return `<div style="display:flex;flex-direction:column;min-height:92vh;justify-content:space-between;padding:8px 0">
+    <div class="row sp">
+      <div class="row"><div class="brand-dot">${esc(APP_MONO)}</div><b>${esc(APP_NAME)}</b></div>
+      ${langBtns()}
+    </div>
+    <div style="background:linear-gradient(155deg,var(--brand),#065f32);color:#fff;border-radius:26px;padding:48px 20px;text-align:center;margin:16px 0;box-shadow:var(--sh-lg)">
+      <div style="font-size:64px;line-height:1.25">${ic}</div>
+      <p style="color:rgba(255,255,255,.85);margin-top:14px;font-weight:600">Horowpothana · Anuradhapura</p>
+    </div>
+    <div style="text-align:center;padding:0 8px">
+      <h1>${esc(title)}</h1>
+      <p style="margin:8px 0 14px">${esc(desc)}</p>
+      <div class="dots">${[0,1,2].map(i=>`<i class="${i===S.ob?'on':''}"></i>`).join('')}</div>
+    </div>
+    <div class="row sp" style="gap:10px;margin-top:16px">
+      <button class="btn sec sm" style="min-width:90px" onclick="S.obOn=false;save();draw()">${tr('Skip','தவிர்','මඟහරින්න')}</button>
+      <button class="btn" onclick="if(S.ob<2){S.ob++;}else{S.obOn=false;}save();draw()">${S.ob<2?tr('Next','அடுத்து','ඊළඟ'):tr('Get Started','தொடங்கு','ආරම්භ කරන්න')}</button>
+    </div>
+  </div>`;
+}
+
+function roleIcon(a){
+  if (a.role === 'store') return a.banner || '🏪';
+  if (a.role === 'driver') return vehById(a.veh).ic;
+  return '🧑';
+}
+function roleLabel(a){
+  if (a.role === 'store') return `Store · ${a.area || 'Horowpothana'}`;
+  if (a.role === 'driver') return `Driver · ${vehById(a.veh).name} · ${a.plate || ''}`;
+  return `Customer · ${money(a.wallet || 0)}`;
+}
+
+function renderAuth(){
+  if (S.pendId) {
+    const a = acc(S.pendId);
+    if (!a) { S.pendId = null; return renderAuth(); }
+    return `<button class="back" onclick="S.pendId=null;draw()">← ${tr('Back','பின்னே','ආපසු')}</button>
+      <div class="card" style="text-align:center;padding:24px 16px">
+        <div class="thumb lg" style="margin:0 auto 10px">${roleIcon(a)}</div>
+        <h1>${esc(a.name)}</h1>
+        <p style="margin:4px 0 16px">${esc(roleLabel(a))}</p>
+        <form onsubmit="event.preventDefault();doLogin()">
+          <input id="login-pw" type="password" placeholder="Demo PIN / Password (1234)" autocomplete="current-password" value="1234">
+          <button class="btn" type="submit">${tr('Sign In','உள்நுழை','ඇතුළු වන්න')}</button>
+        </form>
+        <p class="xs" style="margin-top:10px">Demo accounts use password <b>1234</b>. Production builds must use server-side OTP / hashed auth.</p>
+      </div>`;
+  }
+  const m = S.mode;
+  const custs = S.accounts.filter(a => a.role === 'customer');
+  const drvs = S.accounts.filter(a => a.role === 'driver');
+  const strs = S.accounts.filter(a => a.role === 'store');
+  const accBtn = a => `<button class="card tap row" onclick="S.pendId='${a.id}';draw()">
+    <div class="thumb sm">${roleIcon(a)}</div>
+    <div class="grow"><b>${esc(a.name)}</b><p>${esc(roleLabel(a))}</p></div>
+    <span style="color:var(--brand);font-weight:700">→</span>
+  </button>`;
+
+  return `<div style="text-align:center;margin:10px 0 16px">
+      <div class="row" style="justify-content:center;gap:8px;margin-bottom:6px">
+        <div class="brand-dot" style="width:42px;height:42px;font-size:16px">${esc(APP_MONO)}</div>
+        <h1 style="font-size:26px;color:var(--brand)">${esc(APP_NAME)}</h1>
+      </div>
+      <p>${esc(t('tag'))} · Rides · Food · Market · Flash</p>
+      <div class="row" style="justify-content:center;margin-top:8px;flex-wrap:wrap;gap:6px">
+        ${langBtns()}
+        <button class="chip" onclick="toggleTheme()">${S.theme==='dark'?'☀️ Light':'🌙 Dark'}</button>
+      </div>
+    </div>
+    <div class="seg">
+      <button class="${m==='login'?'on':''}" onclick="S.mode='login';draw()">${tr('Sign In','உள்நுழை','ඇතුළු වන්න')}</button>
+      <button class="${m==='signup'?'on':''}" onclick="S.mode='signup';draw()">${tr('Create Account','புதிய கணக்கு','නව ගිණුමක්')}</button>
+    </div>` +
+    (m === 'login' ? `
+      <h2>${tr('Customer','வாடிக்கையாளர் (Customer)','පාරිභෝගිකයා (Customer)')}</h2>
+      ${custs.map(accBtn).join('')}
+      <h2>${tr('Drivers & Delivery','டிரைவர் / டெலிவரி (Driver)','රියදුරු / බෙදාහැරීම (Driver)')}</h2>
+      ${drvs.map(accBtn).join('')}
+      <h2>${tr('Store & Kitchen Partners','கடை & ஹோட்டல் (Store Partner)','කඩ සහ හෝටල් (Store Partner)')}</h2>
+      ${strs.map(accBtn).join('')}
+      <p class="xs" style="text-align:center;margin-top:8px">Tip: Open this file in 2 tabs to watch Customer & Driver sync live!</p>
+    ` : `
+      <div class="card">
+        <div class="seg">
+          <button class="${S.rolePick==='customer'?'on':''}" onclick="S.rolePick='customer';draw()">Customer</button>
+          <button class="${S.rolePick==='driver'?'on':''}" onclick="S.rolePick='driver';draw()">Driver</button>
+          <button class="${S.rolePick==='store'?'on':''}" onclick="S.rolePick='store';draw()">Store</button>
+        </div>
+        <form onsubmit="event.preventDefault();doSignup()">
+          <label class="fld-lbl">${S.rolePick==='store'?'Store / Hotel Name':'Full Name'}</label>
+          <input id="su-name" placeholder="${S.rolePick==='store'?'e.g. Royal Hotel':'e.g. Ahamed / Kumara'}" autocomplete="off">
+          <label class="fld-lbl">Mobile / WhatsApp (947XXXXXXXX)</label>
+          <input id="su-phone" inputmode="tel" placeholder="94771234567">
+          ${S.rolePick==='driver' ? `
+            <label class="fld-lbl">Vehicle Type</label>
+            <select id="su-veh">${VEHICLES.map(v=>`<option value="${v.id}">${v.ic} ${v.name}</option>`).join('')}</select>
+            <label class="fld-lbl">Number Plate</label>
+            <input id="su-plate" placeholder="e.g. NP ABK-1234">
+          ` : ''}
+          ${S.rolePick==='store' ? `
+            <label class="fld-lbl">Store Category</label>
+            <select id="su-stype"><option value="food">🍛 Food / Hotel</option><option value="market">🛒 Market / Grocery</option><option value="bakery">🥖 Bakery</option><option value="pharmacy">💊 Pharmacy</option></select>
+            <label class="fld-lbl">Area in Horowpothana</label>
+            <input id="su-area" placeholder="e.g. Main Street / Hospital Jnc">
+          ` : ''}
+          <label class="fld-lbl">Password (4+ chars)</label>
+          <input id="su-pw" type="password" placeholder="Create password" autocomplete="new-password">
+          <button class="btn" type="submit">${tr('Create Account','கணக்கு உருவாக்கு','ගිණුම සාදන්න')}</button>
+        </form>
+      </div>
+    `);
+}
+
+function homeTabFor(u){
+  if (!u) return 'home';
+  if (u.role === 'driver') return S.driverTab || 'jobs';
+  if (u.role === 'store') return S.storeTab || 'orders';
+  return 'home';
+}
+
+function doLogin(){
+  const a = acc(S.pendId);
+  const pw = ($('login-pw') && $('login-pw').value) || '';
+  if (!a || pw !== a.pw) return say('Wrong password (demo uses 1234)');
+  S.meId = a.id; S.pendId = null; S.tab = homeTabFor(a);
+  save(); draw();
+  say(`Welcome, ${a.name}!`);
+}
+
+function doSignup(){
+  const name = ($('su-name')?.value || '').trim();
+  const phone = ($('su-phone')?.value || '').replace(/\D/g, '');
+  const pw = ($('su-pw')?.value || '');
+  if (!name) return say('Enter a name');
+  if (pw.length < 4) return say('Password must be 4+ characters');
+  if (S.rolePick === 'store' && phone.length < 9) return say('Enter a valid WhatsApp number');
+  const u = {
+    id: uid(S.rolePick[0]), name, role: S.rolePick,
+    phone: phone || '94771234567', pw, rating: 5.0, ratings: 0, wallet: S.rolePick === 'customer' ? 500 : 0
+  };
+  if (u.role === 'customer') u.points = 20;
+  if (u.role === 'driver') {
+    u.veh = $('su-veh').value;
+    u.plate = ($('su-plate').value || '').trim() || 'NP NEW-0001';
+    u.pos = {x:186 + (Math.random()-0.5)*30, y:162 + (Math.random()-0.5)*26};
+    u.online = true; u.earnings = 0; u.trips = 0;
+  }
+  if (u.role === 'store') {
+    u.storeType = $('su-stype').value;
+    u.area = ($('su-area').value || '').trim() || 'Horowpothana Town';
+    u.pos = {x:186 + (Math.random()-0.5)*30, y:162 + (Math.random()-0.5)*26};
+    u.open = true; u.prepMin = 15;
+    u.banner = {food:'🍛', market:'🛒', bakery:'🥖', pharmacy:'💊'}[u.storeType] || '🏪';
+  }
+  S.accounts.push(u);
+  S.meId = u.id;
+  S.tab = homeTabFor(u);
+  save(); draw();
+  say('Account created!');
+}
+
+// ------------- Customer Home (Super App Hub)
+function activeCustomerJob(){
+  const u = me(); if (!u) return null;
+  return S.jobs.find(j => j.custId === u.id && j.status < 4 && j.status !== 9) || null;
+}
+
+function renderCustomerHome(){
+  if (S.prodId) return renderProdDetail();
+  if (S.storeId) return renderStoreDetail();
+  const u = me();
+  const act = activeCustomerJob();
+  const onlineDrv = S.accounts.filter(a => a.role === 'driver' && a.online).length;
+  const stores = S.accounts.filter(a => a.role === 'store' && (S.cat === 'all' || a.storeType === S.cat));
+  const filteredProds = S.products.filter(p => (S.cat === 'all' || p.cat === S.cat) && p.inStock && p.name.toLowerCase().includes(S.q.toLowerCase()));
+
+  const actBanner = act ? `
+    <div class="active-bar" onclick="S.trackId='${act.id}';go('track')" style="cursor:pointer">
+      <div class="grow">
+        <div class="row" style="gap:6px"><span class="live-dot"></span><b style="font-size:13px">${jobTitle(act)}</b></div>
+        <p style="margin-top:2px">${esc(jobStatusText(act))} · #${act.id}</p>
+      </div>
+      <span class="btn sm warn">${t('track')} →</span>
+    </div>` : '';
+
+  return `
+    ${actBanner}
+    <div class="row sp" style="margin-bottom:4px">
+      <div>
+        <p class="xs">${tr('Welcome','வணக்கம்','ආයුබෝවන්')}, <b>${esc(u.name)}</b></p>
+        <h1 style="font-size:19px">${tr('What do you need today?','இன்று என்ன தேவை?','අද ඔබට අවශ්‍ය කුමක්ද?')}</h1>
+      </div>
+      <button class="chip" onclick="go('wallet')" style="font-weight:800;color:var(--brand)">💰 ${money(u.wallet||0)}</button>
+    </div>
+
+    <!-- Uber/PickMe "Where to?" Bar -->
+    <button class="search-bar" style="width:100%;text-align:left;cursor:pointer" onclick="go('ride')">
+      <span style="font-size:18px">🔍</span>
+      <span class="grow" style="color:var(--mu);font-size:14px;font-weight:600">${esc(t('whereTo'))}</span>
+      <span class="pill">🛺 ${onlineDrv} near</span>
+    </button>
+
+    <!-- Super-App Service Grid -->
+    <div class="svc-grid">
+      <button class="svc-tile" onclick="go('ride')">
+        <span class="svc-tag">LIVE</span>
+        <div class="ic">🛺</div>
+        <span>${t('ride')}</span><small>${t('rideSub')}</small>
+      </button>
+      <button class="svc-tile amber" onclick="S.cat='food';go('home');setTimeout(()=>{const el=$('stores-sec');if(el)el.scrollIntoView({behavior:'smooth'});},30)">
+        <div class="ic">🍛</div>
+        <span>${t('food')}</span><small>${t('foodSub')}</small>
+      </button>
+      <button class="svc-tile" onclick="S.cat='market';go('home');setTimeout(()=>{const el=$('stores-sec');if(el)el.scrollIntoView({behavior:'smooth'});},30)">
+        <div class="ic">🛒</div>
+        <span>${t('market')}</span><small>${t('marketSub')}</small>
+      </button>
+      <button class="svc-tile blue" onclick="go('parcel')">
+        <span class="svc-tag">NEW</span>
+        <div class="ic">📦</div>
+        <span>${t('parcel')}</span><small>${t('parcelSub')}</small>
+      </button>
+      <button class="svc-tile blue" onclick="S.cat='pharmacy';go('home');setTimeout(()=>{const el=$('stores-sec');if(el)el.scrollIntoView({behavior:'smooth'});},30)">
+        <div class="ic">💊</div>
+        <span>${t('pharmacy')}</span><small>${t('pharmacySub')}</small>
+      </button>
+      <button class="svc-tile amber" onclick="go('wallet')">
+        <div class="ic">🎁</div>
+        <span>${t('offers')}</span><small>${t('offersSub')}</small>
+      </button>
+    </div>
+
+    <!-- Compact Map Peek -->
+    <div style="margin:12px 0">
+      ${renderMap({
+        id:'home-map', compact:true, showLandmarks:true,
+        pickup:S.custLoc,
+        drivers:S.accounts.filter(a=>a.role==='driver'&&a.online),
+        stores:S.accounts.filter(a=>a.role==='store'&&a.open),
+        overlayTop:`<span class="map-chip"><span class="live-dot"></span>Horowpothana · ${onlineDrv} drivers</span><button class="map-chip on" onclick="go('ride')">Book Ride →</button>`
+      })}
+    </div>
+
+    <!-- Promo Carousel -->
+    <div class="hscroll" style="margin:10px 0 4px">
+      ${PROMOS.map(p=>`<div class="promo-card ${p.cls}">
+        <div><b style="font-size:14px">${esc(tr(p.title,p.ta,p.si))}</b><p style="margin-top:2px">Min ${money(p.min)}</p></div>
+        <div class="row sp">
+          <span style="background:rgba(255,255,255,.22);padding:3px 9px;border-radius:8px;font-weight:800;font-size:12px;letter-spacing:.5px">${p.code}</span>
+          <button class="btn xs" style="background:#fff;color:#12241a" onclick="copyPromo('${p.code}','${p.scope}')">${t('apply')}</button>
+        </div>
+      </div>`).join('')}
+    </div>
+
+    <!-- Search food / market items (live oninput without losing focus) -->
+    <div class="search-bar" style="margin-top:12px">
+      <span>🔎</span>
+      <input id="home-q" value="${esc(S.q)}" placeholder="${esc(t('searchItems'))}" oninput="onHomeSearch(this.value)">
+      ${S.q ? `<button style="background:none;border:0;color:var(--mu);font-size:16px" onclick="S.q='';draw()">✕</button>` : ''}
+    </div>
+
+    <div class="hscroll" style="margin-bottom:6px">
+      ${CATS.map(c=>`<button class="chip ${S.cat===c.id?'on':''}" onclick="S.cat='${c.id}';save();draw()">${c.ic} ${tr(c.en,c.ta,c.si)}</button>`).join('')}
+    </div>
+
+    <h2 id="stores-sec">${esc(t('stores'))} <span class="xs">${stores.length} open</span></h2>
+    <div id="home-stores-list">${renderStoreCards(stores)}</div>
+
+    <h2>${esc(t('popular'))}</h2>
+    <div id="home-prods-list">${renderProductCards(filteredProds)}</div>
+  `;
+}
+
+function onHomeSearch(val){
+  S.q = val;
+  const q = val.toLowerCase();
+  const prods = S.products.filter(p => (S.cat === 'all' || p.cat === S.cat) && p.inStock && p.name.toLowerCase().includes(q));
+  const el = $('home-prods-list');
+  if (el) el.innerHTML = renderProductCards(prods);
+}
+
+function copyPromo(code, scope){
+  if (scope === 'ride') { S.ride.promo = code; say(`Promo ${code} applied to Ride!`); go('ride'); }
+  else { S.cartPromo = code; say(`Promo ${code} ready for Cart!`); }
+  save();
+}
+
+function renderStoreCards(stores){
+  if (!stores.length) return `<div class="empty"><div class="big">🏪</div><p>No stores in this category yet.</p></div>`;
+  return stores.map(s => {
+    const cnt = S.products.filter(p => p.store === s.id && p.inStock).length;
+    const d = distKm(S.custLoc, s.pos).toFixed(1);
+    const fee = Math.max(100, Math.round((80 + Number(d) * 40) / 10) * 10);
+    return `<button class="card tap row" onclick="S.storeId='${s.id}';draw();$('main').scrollTop=0">
+      <div class="thumb">${esc(s.banner||'🏪')}</div>
+      <div class="grow">
+        <div class="row sp"><b>${esc(s.name)}</b><span class="pill ${s.open?'':'r'}">${s.open?'Open':'Closed'}</span></div>
+        <p>${esc(s.area)} · ${cnt} items</p>
+        <div class="row" style="gap:10px;margin-top:4px;font-size:11.5px;font-weight:600">
+          <span>⭐ ${(s.rating||4.8).toFixed(1)}</span>
+          <span>⏱ ${s.prepMin||15}-${(s.prepMin||15)+10} min</span>
+          <span>📍 ${d} km · ${money(fee)}</span>
+        </div>
+      </div>
+    </button>`;
+  }).join('');
+}
+
+function renderProductCards(list){
+  if (!list.length) return `<div class="empty"><div class="big">🔍</div><p>No matching items found.</p></div>`;
+  return list.map(p => {
+    const st = acc(p.store);
+    const cQty = S.cart.filter(c => c.pid === p.id).reduce((sum, c) => sum + c.q, 0);
+    return `<div class="card row sp">
+      <button class="row grow" style="background:none;border:0;text-align:left;color:var(--tx);padding:0" onclick="S.prodId='${p.id}';S.dq=1;S.selOpt=0;S.itemNote='';draw();$('main').scrollTop=0">
+        <div class="thumb">${p.img?`<img src="${esc(p.img)}" alt="">`:esc(p.emoji)}</div>
+        <div class="grow">
+          <b>${esc(p.name)}</b>
+          <p>${esc(st?st.name:'')} · ${esc(p.unit)}</p>
+          <b style="color:var(--brand)">${money(p.price)}</b>
+        </div>
+      </button>
+      ${cQty ? `<div class="qty"><button onclick="quickCart('${p.id}',-1)">−</button><span>${cQty}</span><button onclick="quickCart('${p.id}',1)">+</button></div>`
+             : `<button class="btn sm" onclick="quickCart('${p.id}',1)">+ Add</button>`}
+    </div>`;
+  }).join('');
+}
+
+function renderStoreDetail(){
+  const st = acc(S.storeId);
+  if (!st) { S.storeId = null; return renderCustomerHome(); }
+  const items = S.products.filter(p => p.store === st.id && p.inStock);
+  const d = distKm(S.custLoc, st.pos).toFixed(1);
+  return `<button class="back" onclick="S.storeId=null;draw()">← ${t('home')}</button>
+    <div class="gcard row sp">
+      <div class="row">
+        <div class="thumb lg" style="background:rgba(255,255,255,.2)">${esc(st.banner||'🏪')}</div>
+        <div>
+          <h1 style="font-size:19px">${esc(st.name)}</h1>
+          <p>${esc(st.area)} · ${d} km</p>
+          <p style="margin-top:3px">⭐ ${(st.rating||4.8).toFixed(1)} (${st.ratings||0}) · ⏱ ${st.prepMin||15} min</p>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <a class="btn sec sm" target="_blank" rel="noopener" href="https://wa.me/${esc(st.phone||'')}?text=${encodeURIComponent('Hi '+st.name+', I have a question on '+APP_NAME)}">💬 ${t('wa')}</a>
+      <a class="btn sec sm" href="tel:+${esc(st.phone||'')}">📞 ${t('call')}</a>
+      <span class="pill ${st.open?'':'r'}">${st.open?'Open Now':'Closed'}</span>
+    </div>
+    <h2>${t('menu')} (${items.length})</h2>
+    ${renderProductCards(items)}`;
+}
+
+function renderProdDetail(){
+  const p = prod(S.prodId);
+  if (!p) { S.prodId = null; return renderCustomerHome(); }
+  const st = acc(p.store);
+  const opts = Array.isArray(p.opts) && p.opts.length ? p.opts : ['Standard'];
+  const sel = opts[S.selOpt] || opts[0];
+  const uPrice = itemUnitPrice(p, sel);
+  return `<button class="back" onclick="S.prodId=null;draw()">← ${t('home')}</button>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="height:200px;background:linear-gradient(150deg,var(--brand-l),var(--fld));display:grid;place-items:center;font-size:88px">
+        ${p.img ? `<img src="${esc(p.img)}" alt="" style="width:100%;height:100%;object-fit:cover">` : esc(p.emoji)}
+      </div>
+      <div style="padding:14px">
+        <div class="row sp">
+          <h1 style="font-size:20px">${esc(p.name)}</h1>
+          <div class="qty">
+            <button onclick="S.dq=Math.max(1,S.dq-1);draw()">−</button>
+            <span>${S.dq}</span>
+            <button onclick="S.dq++;draw()">+</button>
+          </div>
+        </div>
+        <p style="margin-top:4px">${esc(p.unit)} · ${esc(st?st.name:'')} · ⭐ ${(st?.rating||4.8).toFixed(1)}</p>
+        <div class="divider"></div>
+        <label class="fld-lbl">Choose option / size</label>
+        <div class="row wrap" style="gap:7px;margin-bottom:10px">
+          ${opts.map((o,i)=>`<button class="chip ${i===S.selOpt?'on':''}" onclick="S.selOpt=${i};draw()">${esc(o)}</button>`).join('')}
+        </div>
+        <label class="fld-lbl">Special instructions (optional)</label>
+        <input id="item-note" value="${esc(S.itemNote)}" placeholder="e.g. Less spicy, extra gravy..." oninput="S.itemNote=this.value">
+      </div>
+    </div>
+    <div class="card row sp">
+      <div><span class="xs">${t('total')}</span><div class="tot" style="color:var(--brand)">${money(uPrice * S.dq)}</div></div>
+      <button class="btn sm" style="padding:12px 22px" onclick="addDetailToCart('${p.id}')">${t('addToCart')}</button>
+    </div>`;
+}
+
+function quickCart(pid, delta){
+  const p = prod(pid); if (!p) return;
+  const opt = (p.opts && p.opts[0]) || 'Standard';
+  const idx = S.cart.findIndex(c => c.pid === pid && c.opt === opt && !c.note);
+  if (idx >= 0) {
+    S.cart[idx].q += delta;
+    if (S.cart[idx].q <= 0) S.cart.splice(idx, 1);
+  } else if (delta > 0) {
+    S.cart.push({pid, q:1, opt, note:''});
+    say(`${p.name} added`);
+  }
+  save(); draw();
+}
+
+function addDetailToCart(pid){
+  const p = prod(pid); if (!p) return;
+  const opts = Array.isArray(p.opts) && p.opts.length ? p.opts : ['Standard'];
+  const opt = opts[S.selOpt] || opts[0];
+  const note = (S.itemNote || '').trim();
+  const ex = S.cart.find(c => c.pid === pid && c.opt === opt && c.note === note);
+  if (ex) ex.q += S.dq;
+  else S.cart.push({pid, q:S.dq, opt, note});
+  S.prodId = null; S.dq = 1; S.itemNote = '';
+  save(); draw(); say(`${p.name} added to cart`);
+}
+
+// ------------- Ride Booking (PickMe / Uber style)
+function renderRideBooking(){
+  const r = S.ride;
+  const route = routeBetween(r.pickup, r.drop);
+  const km = pathLenKm(route);
+  const est = calcRideFare(r.veh, km, r.promo);
+  const onlineDrivers = S.accounts.filter(a => a.role === 'driver' && a.online);
+
+  const mapTop = `
+    <div class="row" style="gap:5px">
+      <button class="map-chip ${S.mapPickTarget==='pickup'?'on':''}" onclick="S.mapPickTarget='pickup';draw()">🟢 ${t('pickup')}</button>
+      <button class="map-chip ${S.mapPickTarget==='drop'?'on':''}" onclick="S.mapPickTarget='drop';draw()">🔴 ${t('dropoff')}</button>
+    </div>
+    <span class="map-chip">${km.toFixed(1)} km · ~${est.etaMin} min</span>`;
+  const mapBot = `
+    <span class="map-chip">Tap map or landmark to set ${S.mapPickTarget==='pickup'?'Pickup':'Dropoff'}</span>
+    <div class="map-zoom"><button onclick="zoomMap(0.3)">+</button><button onclick="zoomMap(-0.3)">−</button></div>`;
+
+  return `
+    ${renderMap({id:'ride-map', edge:true, pickup:r.pickup, drop:r.drop, path:route, drivers:onlineDrivers, pickMode:S.mapPickTarget, overlayTop:mapTop, overlayBot:mapBot})}
+    <div style="padding:12px 14px 0">
+      <!-- Pickup / Dropoff selectors -->
+      <div class="card">
+        <div class="row sp" style="gap:8px">
+          <div class="grow">
+            <label class="fld-lbl" style="margin-top:0">🟢 ${t('pickup')}</label>
+            <select style="margin-bottom:6px" onchange="setRideLM('pickup',this.value)">
+              <option value="">${esc(r.pickup.name)}</option>
+              ${LANDMARKS.map(l=>`<option value="${l.id}">${l.ic} ${esc(lmName(l))}</option>`).join('')}
+            </select>
+            <label class="fld-lbl">🔴 ${t('dropoff')}</label>
+            <select style="margin-bottom:0" onchange="setRideLM('drop',this.value)">
+              <option value="">${esc(r.drop.name)}</option>
+              ${LANDMARKS.map(l=>`<option value="${l.id}">${l.ic} ${esc(lmName(l))}</option>`).join('')}
+            </select>
+          </div>
+          <button class="icon-btn" title="${t('swap')}" onclick="swapRide()" style="height:44px;width:40px;font-size:18px">⇅</button>
+        </div>
+        <div class="hscroll" style="margin-top:10px;padding-bottom:2px">
+          ${S.savedPlaces.map(sp=>`<button class="chip" onclick="applyPickedPoint(S.mapPickTarget,{x:${sp.x},y:${sp.y},name:'${esc(sp.name)}'})">${sp.ic} ${esc(sp.label)}</button>`).join('')}
+        </div>
+      </div>
+
+      <!-- Vehicle Selector (PickMe / Uber style) -->
+      <h2 style="margin-top:10px">${tr('Choose your ride','வாகனத்தை தேர்ந்தெடுக்கவும்','ඔබේ වාහනය තෝරන්න')}</h2>
+      ${VEHICLES.map(v => {
+        const f = calcRideFare(v.id, km, r.promo);
+        const near = onlineDrivers.filter(d => d.veh === v.id).sort((a,b)=>distUnits(a.pos,r.pickup)-distUnits(b.pos,r.pickup))[0];
+        const nearMin = near ? Math.max(2, Math.round(distKm(near.pos, r.pickup) * 2.2)) : null;
+        return `<button class="veh-opt ${r.veh===v.id?'on':''}" onclick="S.ride.veh='${v.id}';save();draw()">
+          <div class="veh-ic">${v.ic}</div>
+          <div class="grow">
+            <div class="row" style="gap:6px"><b>${esc(tr(v.name,v.ta,v.si))}</b><span class="xs">👤 ${v.seats}</span>${nearMin?`<span class="pill" style="font-size:10px">${nearMin} min away</span>`:`<span class="pill n" style="font-size:10px">Demo</span>`}</div>
+            <p class="xs">${esc(v.desc)} · ~${f.etaMin} min trip</p>
+          </div>
+          <div style="text-align:right">
+            <b style="font-size:15px">${money(f.total)}</b>
+            ${f.disc>0?`<div class="xs" style="text-decoration:line-through">${money(f.base)}</div>`:''}
+          </div>
+        </button>`;
+      }).join('')}
+
+      <!-- Payment & Promo -->
+      <div class="card">
+        <div class="grid2">
+          <div>
+            <label class="fld-lbl">${t('payMethod')}</label>
+            <select style="margin-bottom:0" onchange="S.ride.pay=this.value;save()">
+              <option value="cash" ${r.pay==='cash'?'selected':''}>💵 ${t('cash')}</option>
+              <option value="wallet" ${r.pay==='wallet'?'selected':''}>💰 ${t('walPay')} (${money(me().wallet||0)})</option>
+              <option value="card" ${r.pay==='card'?'selected':''}>💳 ${t('card')}</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld-lbl">${t('promo')}</label>
+            <div class="row" style="gap:4px">
+              <input id="ride-promo" style="margin-bottom:0" placeholder="HPRIDE50" value="${esc(r.promo)}">
+              <button class="btn sm sec" onclick="applyRidePromo()">OK</button>
+            </div>
+          </div>
+        </div>
+        <div class="row sp" style="margin-top:10px">
+          <div class="row" style="gap:6px">
+            <button class="chip ${r.schedule==='now'?'on':''}" onclick="S.ride.schedule='now';draw()">⚡ Now</button>
+            <button class="chip ${r.schedule==='later'?'on':''}" onclick="S.ride.schedule='later';draw()">🗓 Later</button>
+          </div>
+          ${r.schedule==='later'?`<input type="time" style="width:120px;margin:0;padding:6px 8px" value="${esc(r.schedTime||'08:30')}" onchange="S.ride.schedTime=this.value">`:''}
+        </div>
+      </div>
+
+      <button class="btn" style="padding:15px" onclick="confirmRide()">
+        ${vehById(r.veh).ic} ${t('confirmRide')} · ${money(est.total)}
+      </button>
+    </div>`;
+}
+
+function setRideLM(kind, lid){
+  if (!lid) return;
+  const l = lmById(lid);
+  S.ride[kind] = {x:l.x, y:l.y, name:l.name};
+  save(); draw();
+}
+function swapRide(){
+  const tmp = S.ride.pickup;
+  S.ride.pickup = S.ride.drop;
+  S.ride.drop = tmp;
+  save(); draw();
+}
+function applyRidePromo(){
+  const code = ($('ride-promo')?.value || '').trim().toUpperCase();
+  if (!code) { S.ride.promo = ''; save(); draw(); return; }
+  const pr = PROMOS.find(p => p.code === code && (p.scope === 'ride' || p.scope === 'all'));
+  if (!pr) return say('Invalid ride promo code (try HPRIDE50)');
+  S.ride.promo = code; save(); draw(); say(`Promo ${code} applied!`);
+}
+
+function confirmRide(){
+  const u = me(); if (!u) return;
+  if (distUnits(S.ride.pickup, S.ride.drop) < 4) return say('Pick different Pickup and Dropoff points');
+  const route = routeBetween(S.ride.pickup, S.ride.drop);
+  const km = pathLenKm(route);
+  const f = calcRideFare(S.ride.veh, km, S.ride.promo);
+  if (S.ride.pay === 'wallet' && (u.wallet || 0) < f.total) {
+    return say('Insufficient Wallet balance — top up or pick Cash');
+  }
+  if (S.ride.pay === 'wallet') addWalletTx(u.id, `Ride payment (${S.ride.drop.name})`, f.total, 'out');
+  const otp = String(1000 + Math.floor(Math.random() * 9000));
+  const id = 'RD' + (S.jobSeq++);
+  const job = {
+    id, kind:'ride', custId:u.id, driverId:null, storeId:null,
+    veh:S.ride.veh, pickup:{...S.ride.pickup}, drop:{...S.ride.drop},
+    path:route, km:+km.toFixed(1), fare:f.total, baseFare:f.base, disc:f.disc,
+    pay:S.ride.pay, promo:S.ride.promo, schedule:S.ride.schedule, schedTime:S.ride.schedTime,
+    otp, status:0, time:nowTime(), createdAt:Date.now(), t0:null, legPath:null, msgs:[], rated:false
+  };
+  S.jobs.unshift(job);
+  S.trackId = id; S.tab = 'track';
+  addNotif(u.id, `Ride #${id} booked! Looking for a nearby ${vehById(job.veh).name}.`);
+  save(); draw(); say(`Ride #${id} requested!`);
+}
+
+// ------------- Flash Parcel Delivery (PickMe Flash style)
+function renderParcel(){
+  const p = S.parcel;
+  const route = routeBetween(p.pickup, p.drop);
+  const km = pathLenKm(route);
+  const pt = PARCEL_TYPES.find(x => x.id === p.type) || PARCEL_TYPES[2];
+  const veh = vehById(p.veh);
+  const fare = Math.round((veh.base + km * veh.perKm + pt.add) / 10) * 10;
+
+  return `
+    ${renderMap({
+      id:'parcel-map', edge:true, pickup:p.pickup, drop:p.drop, path:route,
+      drivers:S.accounts.filter(a=>a.role==='driver'&&a.online),
+      pickMode:S.mapPickTarget,
+      overlayTop:`<div class="row" style="gap:5px"><button class="map-chip ${S.mapPickTarget==='pickup'?'on':''}" onclick="S.mapPickTarget='pickup';draw()">🟢 Sender</button><button class="map-chip ${S.mapPickTarget==='drop'?'on':''}" onclick="S.mapPickTarget='drop';draw()">🔴 Receiver</button></div><span class="map-chip">${km.toFixed(1)} km</span>`
+    })}
+    <div style="padding:12px 14px 0">
+      <h1>📦 Flash Parcel Delivery</h1>
+      <p style="margin-bottom:10px">Send documents, food boxes or parcels anywhere in Horowpothana.</p>
+      <div class="card">
+        <label class="fld-lbl">🟢 Sender Pickup</label>
+        <select onchange="if(this.value){const l=lmById(this.value);S.parcel.pickup={x:l.x,y:l.y,name:l.name};save();draw();}">
+          <option value="">${esc(p.pickup.name)}</option>
+          ${LANDMARKS.map(l=>`<option value="${l.id}">${l.ic} ${esc(lmName(l))}</option>`).join('')}
+        </select>
+        <label class="fld-lbl">🔴 Receiver Dropoff</label>
+        <select onchange="if(this.value){const l=lmById(this.value);S.parcel.drop={x:l.x,y:l.y,name:l.name};save();draw();}">
+          <option value="">${esc(p.drop.name)}</option>
+          ${LANDMARKS.map(l=>`<option value="${l.id}">${l.ic} ${esc(lmName(l))}</option>`).join('')}
+        </select>
+        <div class="grid2">
+          <div><label class="fld-lbl">Receiver Name</label><input id="pc-name" value="${esc(p.recName)}" placeholder="Name" oninput="S.parcel.recName=this.value"></div>
+          <div><label class="fld-lbl">Receiver Phone</label><input id="pc-phone" inputmode="tel" value="${esc(p.recPhone)}" placeholder="077..." oninput="S.parcel.recPhone=this.value"></div>
+        </div>
+        <label class="fld-lbl">Package Type</label>
+        <div class="grid2" style="gap:7px;margin-bottom:10px">
+          ${PARCEL_TYPES.map(x=>`<button class="chip ${p.type===x.id?'on':''}" style="justify-content:center;padding:9px" onclick="S.parcel.type='${x.id}';save();draw()">${x.ic} ${esc(tr(x.en,x.ta,x.si))}</button>`).join('')}
+        </div>
+        <label class="fld-lbl">Courier Vehicle</label>
+        <div class="seg">
+          ${['bike','tuk','van'].map(vid=>{const v=vehById(vid);return `<button class="${p.veh===vid?'on':''}" onclick="S.parcel.veh='${vid}';save();draw()">${v.ic} ${v.name}</button>`;}).join('')}
+        </div>
+        <div class="grid2">
+          <div><label class="fld-lbl">${t('payMethod')}</label>
+            <select style="margin-bottom:0" onchange="S.parcel.pay=this.value;save()">
+              <option value="cash" ${p.pay==='cash'?'selected':''}>💵 ${t('cash')}</option>
+              <option value="wallet" ${p.pay==='wallet'?'selected':''}>💰 ${t('walPay')}</option>
+            </select>
+          </div>
+          <div><label class="fld-lbl">Note</label><input style="margin-bottom:0" value="${esc(p.note)}" placeholder="Fragile / Gate..." oninput="S.parcel.note=this.value"></div>
+        </div>
+      </div>
+      <div class="card row sp">
+        <div><span class="xs">Estimated Flash Fee</span><div class="tot" style="color:var(--brand)">${money(fare)}</div></div>
+        <button class="btn sm" style="padding:12px 20px" onclick="confirmParcel(${fare})">${t('sendParcel')}</button>
+      </div>
+    </div>`;
+}
+
+function confirmParcel(fare){
+  const u = me(); if (!u) return;
+  if (!S.parcel.recName.trim()) return say('Enter receiver name');
+  if (S.parcel.recPhone.replace(/\D/g,'').length < 9) return say('Enter a valid receiver phone');
+  if (distUnits(S.parcel.pickup, S.parcel.drop) < 4) return say('Pickup and dropoff must be different');
+  if (S.parcel.pay === 'wallet' && (u.wallet || 0) < fare) return say('Insufficient Wallet balance');
+  if (S.parcel.pay === 'wallet') addWalletTx(u.id, `Flash Parcel to ${S.parcel.recName}`, fare, 'out');
+  const route = routeBetween(S.parcel.pickup, S.parcel.drop);
+  const id = 'FP' + (S.jobSeq++);
+  const job = {
+    id, kind:'parcel', custId:u.id, driverId:null, storeId:null,
+    veh:S.parcel.veh, pickup:{...S.parcel.pickup}, drop:{...S.parcel.drop},
+    path:route, km:+pathLenKm(route).toFixed(1), fare, pay:S.parcel.pay,
+    recName:S.parcel.recName.trim(), recPhone:S.parcel.recPhone.trim(),
+    parcelType:S.parcel.type, note:S.parcel.note.trim(),
+    otp:String(1000 + Math.floor(Math.random()*9000)),
+    status:0, time:nowTime(), createdAt:Date.now(), t0:null, legPath:null, msgs:[], rated:false
+  };
+  S.jobs.unshift(job);
+  S.trackId = id; S.tab = 'track';
+  save(); draw(); say(`Flash parcel #${id} booked!`);
+}
+
+// ------------- Cart & Checkout
+function calcCartSummary(){
+  cleanOrphanCart();
+  const byStore = {};
+  let sub = 0;
+  for (const c of S.cart) {
+    const p = prod(c.pid); if (!p) continue;
+    const uPrice = itemUnitPrice(p, c.opt);
+    sub += uPrice * c.q;
+    (byStore[p.store] = byStore[p.store] || []).push({
+      pid:p.id, name:p.name, emoji:p.emoji, img:p.img, unit:p.unit, opt:c.opt, note:c.note, price:uPrice, q:c.q
+    });
+  }
+  let fee = 0;
+  for (const sid of Object.keys(byStore)) {
+    const st = acc(sid);
+    const d = st ? distKm(S.custLoc, st.pos) : 1;
+    fee += Math.max(100, Math.round((80 + d * 40) / 10) * 10);
+  }
+  let disc = 0;
+  if (S.cartPromo) {
+    const pr = PROMOS.find(x => x.code === S.cartPromo.toUpperCase() && (x.scope === 'food' || x.scope === 'all'));
+    if (pr && sub >= pr.min) disc = pr.type === 'pct' ? Math.min(pr.max||9999, Math.round(sub*pr.val/100)) : pr.val;
+  }
+  const tip = Number(S.cartTip) || 0;
+  return {byStore, sub, fee, disc, tip, total: Math.max(0, sub + fee - disc + tip)};
+}
+
+function renderCart(){
+  cleanOrphanCart();
+  if (!S.cart.length) {
+    return `<h1>${t('cart')}</h1><div class="empty"><div class="big">🛒</div><p>${t('noItems')}</p><button class="btn sm" style="margin-top:12px" onclick="go('home')">Browse Food & Market</button></div>`;
+  }
+  const sum = calcCartSummary();
+  const storePins = Object.keys(sum.byStore).map(id => acc(id)).filter(Boolean);
+
+  return `<h1>${t('cart')}</h1>
+    <div style="margin-top:10px">
+      ${S.cart.map((c, idx) => {
+        const p = prod(c.pid), st = acc(p.store), uPrice = itemUnitPrice(p, c.opt);
+        return `<div class="gcard row sp">
+          <div class="row grow">
+            <div class="thumb sm" style="background:rgba(255,255,255,.2)">${p.img?`<img src="${esc(p.img)}" alt="">`:esc(p.emoji)}</div>
+            <div class="grow">
+              <b>${esc(p.name)}</b>
+              <p>${esc(st?st.name:'')} · ${esc(c.opt)}${c.note?' · '+esc(c.note):''}</p>
+              <b>${money(uPrice * c.q)}</b> <span style="font-size:11px;opacity:.8">(${money(uPrice)} ea)</span>
+            </div>
+          </div>
+          <div class="qty">
+            <button onclick="chgCartIdx(${idx},-1)">−</button>
+            <span>${c.q}</span>
+            <button onclick="chgCartIdx(${idx},1)">+</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <h2>📍 Delivery Location</h2>
+    ${renderMap({id:'cart-map', compact:true, showLandmarks:true, drop:S.custLoc, stores:storePins, pickMode:'cust', overlayTop:`<span class="map-chip">Tap map to move delivery pin</span>`})}
+    <label class="fld-lbl" style="margin-top:8px">${t('address')}</label>
+    <input id="cart-addr" value="${esc(S.custAddr)}" placeholder="Address / landmark in Horowpothana" oninput="S.custAddr=this.value">
+
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <label class="fld-lbl">${t('payMethod')}</label>
+          <select style="margin-bottom:0" onchange="S.cartPay=this.value;save()">
+            <option value="cash" ${S.cartPay==='cash'?'selected':''}>💵 ${t('cash')}</option>
+            <option value="wallet" ${S.cartPay==='wallet'?'selected':''}>💰 ${t('walPay')} (${money(me().wallet||0)})</option>
+            <option value="card" ${S.cartPay==='card'?'selected':''}>💳 ${t('card')}</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld-lbl">${t('promo')}</label>
+          <div class="row" style="gap:4px">
+            <input id="cart-promo" style="margin-bottom:0" placeholder="WELCOME100" value="${esc(S.cartPromo)}">
+            <button class="btn sm sec" onclick="applyCartPromo()">OK</button>
+          </div>
+        </div>
+      </div>
+      <label class="fld-lbl" style="margin-top:10px">🙏 ${t('tip')}</label>
+      <div class="row wrap" style="gap:6px">
+        ${[0,50,100,150].map(amt=>`<button class="chip ${S.cartTip===amt?'on':''}" onclick="S.cartTip=${amt};save();draw()">${amt?money(amt):t('none')}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row sp"><span>${t('subtotal')}</span><span>${money(sum.sub)}</span></div>
+      <div class="row sp" style="margin-top:6px"><span>${t('deliveryFee')} (${Object.keys(sum.byStore).length} store${Object.keys(sum.byStore).length>1?'s':''})</span><span>${money(sum.fee)}</span></div>
+      ${sum.disc?`<div class="row sp" style="margin-top:6px;color:var(--brand)"><span>${t('discount')} (${esc(S.cartPromo)})</span><span>−${money(sum.disc)}</span></div>`:''}
+      ${sum.tip?`<div class="row sp" style="margin-top:6px"><span>${t('tip')}</span><span>${money(sum.tip)}</span></div>`:''}
+      <div class="divider"></div>
+      <div class="row sp tot"><span>${t('total')}</span><span style="color:var(--brand)">${money(sum.total)}</span></div>
+    </div>
+    <button class="btn" style="padding:15px" onclick="placeOrder()">${t('proceedCheckout')} · ${money(sum.total)}</button>`;
+}
+
+function chgCartIdx(idx, d){
+  if (!S.cart[idx]) return;
+  S.cart[idx].q += d;
+  if (S.cart[idx].q <= 0) S.cart.splice(idx, 1);
+  save(); draw();
+}
+
+function applyCartPromo(){
+  const code = ($('cart-promo')?.value || '').trim().toUpperCase();
+  if (!code) { S.cartPromo = ''; save(); draw(); return; }
+  const pr = PROMOS.find(x => x.code === code && (x.scope === 'food' || x.scope === 'all'));
+  if (!pr) return say('Invalid code (try WELCOME100 or FOOD10)');
+  S.cartPromo = code; save(); draw(); say(`Promo ${code} applied!`);
+}
+
+function placeOrder(){
+  const u = me(); if (!u) return;
+  const addr = (S.custAddr || '').trim();
+  if (!addr) return say('Enter a delivery address / landmark');
+  const sum = calcCartSummary();
+  const storeIds = Object.keys(sum.byStore);
+  if (!storeIds.length) return say('Cart is empty');
+  if (S.cartPay === 'wallet' && (u.wallet || 0) < sum.total) {
+    return say('Insufficient Wallet balance — top up or pick Cash');
+  }
+  if (S.cartPay === 'wallet') addWalletTx(u.id, `Order payment (${storeIds.length} store)`, sum.total, 'out');
+  const newIds = [];
+  storeIds.forEach((sid, i) => {
+    const st = acc(sid);
+    const items = sum.byStore[sid];
+    const sub = items.reduce((a, x) => a + x.price * x.q, 0);
+    const fee = Math.max(100, Math.round((80 + distKm(S.custLoc, st.pos) * 40) / 10) * 10);
+    const disc = i === 0 ? sum.disc : 0;
+    const tip = i === 0 ? sum.tip : 0;
+    const route = routeBetween(st.pos, S.custLoc);
+    const id = 'HF' + (S.jobSeq++);
+    S.jobs.unshift({
+      id, kind:'order', custId:u.id, storeId:sid, driverId:null,
+      items, sub, fee, disc, tip, fare: Math.max(0, sub + fee - disc + tip),
+      pay: S.cartPay, promo: i===0 ? S.cartPromo : '', addr,
+      pickup:{x:st.pos.x, y:st.pos.y, name:st.name}, drop:{...S.custLoc},
+      path:route, km:+pathLenKm(route).toFixed(1),
+      status:0, time:nowTime(), createdAt:Date.now(), t0:null, legPath:null, msgs:[], rated:false
+    });
+    newIds.push(id);
+    addNotif(sid, `New order #${id} from ${u.name} (${money(sub)})`);
+  });
+  u.points = (u.points || 0) + Math.floor(sum.sub / 100);
+  S.doneIds = newIds;
+  S.cart = []; S.cartPromo = ''; S.cartTip = 0;
+  S.tab = 'done';
+  save(); draw();
+}
+
+function renderDone(){
+  const jobs = S.doneIds.map(jobById).filter(Boolean);
+  return `<div style="text-align:center;padding:18px 0 10px">
+      <div style="font-size:64px">🎉</div>
+      <h1>${tr('Order Confirmed!','ஆர்டர் உறுதியானது!','ඇණවුම තහවුරුයි!')}</h1>
+      <p style="margin-top:4px">Send on WhatsApp so the store confirms fast, or track it live right now.</p>
+    </div>` +
+    jobs.map(j => {
+      const st = acc(j.storeId);
+      const payLabel = {cash:'Cash on Delivery', wallet:'Paid via Wallet', card:'Card'}[j.pay] || j.pay;
+      const msg = `${APP_NAME} Order #${j.id}\n` +
+        j.items.map(i => `${i.q}x ${i.name} (${i.opt})`).join('\n') +
+        `\nPayment: ${payLabel}\nTotal: ${money(j.fare)}\nAddress: ${j.addr}`;
+      return `<div class="card">
+        <div class="row sp"><b>#${j.id} · ${esc(st?st.name:'')}</b><span class="pill p">${esc(jobStatusText(j))}</span></div>
+        <p style="margin:4px 0">${payLabel} · <b>${money(j.fare)}</b></p>
+        <a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${esc(st?.phone||'')}?text=${encodeURIComponent(msg)}">💬 Send on WhatsApp</a>
+        <button class="btn o" style="margin-top:8px" onclick="S.trackId='${j.id}';go('track')">📍 ${t('track')}</button>
+      </div>`;
+    }).join('') +
+    `<button class="btn sec" onclick="go('activity')">View All Orders</button>`;
+}
+
+// ------------- Helpers for Job Labels & Statuses
+function jobTitle(j){
+  if (!j) return '';
+  if (j.kind === 'ride') return `${vehById(j.veh).ic} ${vehById(j.veh).name} Ride`;
+  if (j.kind === 'parcel') return `📦 Flash Parcel`;
+  const st = acc(j.storeId);
+  return `${st?.banner||'🍛'} ${st?.name || 'Order'}`;
+}
+
+function jobSteps(j){
+  if (j.kind === 'ride') return ['Finding driver', 'Driver coming', 'Arrived at pickup', 'On the trip', 'Completed'];
+  if (j.kind === 'parcel') return ['Finding courier', 'Heading to pickup', 'Parcel picked up', 'On the way', 'Delivered'];
+  return ['Order placed', 'Store preparing', 'Waiting for driver', 'On the way', 'Delivered'];
+}
+
+function jobStatusText(j){
+  if (!j) return '';
+  if (j.status === 9) return 'Cancelled';
+  const arr = jobSteps(j);
+  return arr[j.status] || arr[0];
+}
+
+function jobPill(j){
+  if (j.status === 9) return `<span class="pill r">Cancelled</span>`;
+  if (j.status === 4) return `<span class="pill">Completed</span>`;
+  if (j.status === 0) return `<span class="pill p">${esc(jobStatusText(j))}</span>`;
+  return `<span class="pill w">${esc(jobStatusText(j))}</span>`;
+}
+
+function driverAnimProgress(j){
+  if (!j || !j.t0 || !j.driverId) return 0;
+  const elapsedSec = (Date.now() - j.t0) / 1000;
+  // Smooth demo animation: ~18 seconds per leg
+  return Math.min(1, elapsedSec / 18);
+}
+
+// ------------- Live Track View (Unified for Rides, Food, Market, Parcel)
+function renderTrackView(){
+  const j = jobById(S.trackId);
+  if (!j) return `<div class="empty"><div class="big">📍</div><p>No order/ride selected.</p><button class="btn sm" style="margin-top:10px" onclick="go('activity')">Go to Activity</button></div>`;
+  const u = me();
+  const d = j.driverId ? acc(j.driverId) : null;
+  const st = j.storeId ? acc(j.storeId) : null;
+  const isDriverView = u && u.role === 'driver' && u.id === j.driverId;
+  const steps = jobSteps(j);
+
+  // Determine active route leg & driver marker position
+  let showPath = j.path || [j.pickup, j.drop];
+  let prog = 0;
+  let drvMarker = null;
+  if (d) {
+    const ic = vehById(d.veh).ic;
+    if (j.kind === 'ride' && j.status === 1) {
+      showPath = j.legPath || routeBetween(d.pos, j.pickup);
+      prog = driverAnimProgress(j);
+      drvMarker = {...samplePath(showPath, prog), ic};
+    } else if (j.kind === 'ride' && j.status === 2) {
+      drvMarker = {x:j.pickup.x, y:j.pickup.y, ic};
+    } else if (j.status === 3) {
+      showPath = j.path;
+      prog = driverAnimProgress(j);
+      drvMarker = {...samplePath(showPath, prog), ic};
+    } else if (j.kind === 'parcel' && j.status === 1) {
+      showPath = j.legPath || routeBetween(d.pos, j.pickup);
+      prog = driverAnimProgress(j);
+      drvMarker = {...samplePath(showPath, prog), ic};
+    } else if (j.status === 4) {
+      showPath = j.path;
+      prog = 1;
+      drvMarker = {x:j.drop.x, y:j.drop.y, ic};
+    }
+  }
+
+  const etaMin = j.status === 4 ? 0 : Math.max(1, Math.round(pathLenKm(showPath) * (1 - prog) * 2.4));
+
+  return `
+    ${renderMap({
+      id:'track-map', edge:true, pickup:j.pickup, drop:j.drop,
+      driver:drvMarker, path:showPath, progress:prog, showLandmarks:true,
+      overlayTop:`<button class="map-chip" onclick="go('${isDriverView?'ractive':'activity'}')">← Back</button>
+        <span class="map-chip" id="track-eta">${j.status===4?'✅ Arrived':j.status===9?'Cancelled':`<span class="live-dot"></span>~${etaMin} min`}</span>`,
+      overlayBot:`<span class="map-chip">#${j.id} · ${j.km||0} km</span><div class="map-zoom"><button onclick="zoomMap(0.3)">+</button><button onclick="zoomMap(-0.3)">−</button></div>`
+    })}
+    <div style="padding:12px 14px 0">
+      <!-- Status Header Card -->
+      <div class="card">
+        <div class="row sp">
+          <div>
+            <b style="font-size:15.5px" id="track-status-txt">${esc(jobStatusText(j))}</b>
+            <p>${esc(j.pickup.name)} → ${esc(j.drop.name)}</p>
+          </div>
+          ${jobPill(j)}
+        </div>
+        <div class="prog"><i id="track-prog" style="width:${j.status===4?100:j.status===9?0:Math.round((j.status/4)*100 + prog*20)}%"></i></div>
+
+        ${j.kind === 'ride' && (j.status === 1 || j.status === 2) && !isDriverView ? `
+          <div class="row sp" style="margin-top:8px">
+            <span class="xs">Share PIN with driver to start:</span>
+            <span class="otp-box">${esc(j.otp)}</span>
+          </div>` : ''}
+
+        <div class="steps" style="margin-top:12px">
+          ${steps.map((lbl, idx) => {
+            const cls = j.status > idx ? 'done' : j.status === idx ? 'cur' : '';
+            return `<div class="step ${cls}"><div class="step-dot">${j.status>idx?'✓':''}</div><div class="xs" style="color:${idx<=j.status?'var(--tx)':'var(--mu)'};font-weight:${idx===j.status?'700':'500'};padding-top:2px">${esc(lbl)}</div></div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- Driver / Store Info Card -->
+      ${d ? `<div class="card">
+        <div class="row sp">
+          <div class="row">
+            <div class="thumb">${vehById(d.veh).ic}</div>
+            <div>
+              <b>${esc(d.name)}</b>
+              <p>${esc(d.plate||'')} · ⭐ ${(d.rating||4.9).toFixed(1)}</p>
+            </div>
+          </div>
+          <span class="pill">${money(j.fare)}</span>
+        </div>
+        <div class="grid4" style="margin-top:10px;gap:6px">
+          <a class="btn sec sm" style="width:100%" href="tel:+${esc(d.phone||'')}">📞</a>
+          <a class="btn sec sm" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${esc(d.phone||'')}?text=${encodeURIComponent('Hi '+d.name+', regarding '+APP_NAME+' #'+j.id)}">💬</a>
+          <button class="btn sec sm" style="width:100%" onclick="S.chatId='${j.id}';S.modal='chat';draw()">✉️${(j.msgs||[]).length?` (${j.msgs.length})`:''}</button>
+          <button class="btn danger-o sm" style="width:100%" onclick="S.modal='sos';draw()">🆘</button>
+        </div>
+      </div>` : (j.status < 3 && j.status !== 9 ? `<div class="card row sp">
+        <div>
+          <b>${j.kind==='order'&&j.status<2?(st?esc(st.name):'Store'):'Looking for nearby drivers...'}</b>
+          <p>${S.accounts.filter(a=>a.role==='driver'&&a.online).length} drivers online in Horowpothana</p>
+        </div>
+        <span class="spinner" style="font-size:24px">📡</span>
+      </div>` : '')}
+
+      <!-- Payment & Items Summary -->
+      <div class="card">
+        <div class="row sp"><b>${esc(jobTitle(j))}</b><b>${money(j.fare)}</b></div>
+        <p style="margin-top:4px">${t('payMethod')}: <b>${esc({cash:'Cash',wallet:'Wallet',card:'Card'}[j.pay]||j.pay)}</b>${j.promo?' · Promo '+esc(j.promo):''}</p>
+        ${j.items ? `<div class="divider"></div>${j.items.map(i=>`<div class="row sp xs" style="margin-top:4px;color:var(--tx)"><span>${i.q}× ${esc(i.name)} (${esc(i.opt)})</span><span>${money(i.price*i.q)}</span></div>`).join('')}` : ''}
+        ${j.kind==='parcel' ? `<div class="divider"></div><p class="xs">Receiver: <b>${esc(j.recName)}</b> (${esc(j.recPhone)})</p>` : ''}
+      </div>
+
+      <!-- Actions -->
+      <div class="row wrap" style="gap:8px">
+        ${j.status < 3 && j.status !== 9 && !isDriverView ? `
+          <button class="btn warn grow" onclick="demoAdvanceJob('${j.id}')">⚡ ${t('demoNext')}</button>
+          <button class="btn danger-o sm" onclick="cancelJob('${j.id}')">${t('cancel')}</button>
+        ` : ''}
+        ${j.status === 3 && !isDriverView ? `
+          <button class="btn warn grow" onclick="demoAdvanceJob('${j.id}')">✅ Demo: Finish Delivery</button>
+        ` : ''}
+        ${j.status === 4 && !j.rated && !isDriverView ? `
+          <button class="btn grow" onclick="S.ratingId='${j.id}';S.rateStars=5;S.modal='rate';draw()">⭐ ${t('rateTitle')}</button>
+        ` : ''}
+      </div>
+    </div>`;
+}
+
+// Fast in-place live update on TrackView (NO full innerHTML replacement!)
+function updateTrackLive(){
+  const j = jobById(S.trackId);
+  if (!j || j.status === 4 || j.status === 9) return;
+  const d = j.driverId ? acc(j.driverId) : null;
+  if (!d) return;
+  let showPath = j.path || [j.pickup, j.drop];
+  let prog = 0;
+  if ((j.kind === 'ride' || j.kind === 'parcel') && j.status === 1) {
+    showPath = j.legPath || routeBetween(d.pos, j.pickup);
+    prog = driverAnimProgress(j);
+  } else if (j.status === 3) {
+    showPath = j.path;
+    prog = driverAnimProgress(j);
+  } else return;
+
+  const pos = samplePath(showPath, prog);
+  const split = splitPath(showPath, prog);
+  const ptStr = arr => arr.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const mEl = $('track-map-driver');
+  if (mEl) mEl.setAttribute('transform', `translate(${pos.x.toFixed(1)},${pos.y.toFixed(1)})`);
+  const dEl = $('track-map-route-done');
+  if (dEl) dEl.setAttribute('points', ptStr(split.done));
+  const lEl = $('track-map-route-left');
+  if (lEl) lEl.setAttribute('points', ptStr(split.left));
+  const eta = Math.max(1, Math.round(pathLenKm(showPath) * (1 - prog) * 2.4));
+  const etaEl = $('track-eta');
+  if (etaEl) etaEl.innerHTML = `<span class="live-dot"></span>~${eta} min`;
+  const pgEl = $('track-prog');
+  if (pgEl) pgEl.style.width = `${Math.round((j.status/4)*100 + prog*20)}%`;
+}
+
+function assignBestDriver(j){
+  const online = S.accounts.filter(a => a.role === 'driver' && a.online);
+  if (!online.length) return null;
+  const match = online.filter(a => j.kind === 'order' ? true : a.veh === j.veh);
+  const pool = match.length ? match : online;
+  return pool.sort((a, b) => distUnits(a.pos, j.pickup) - distUnits(b.pos, j.pickup))[0];
+}
+
+function demoAdvanceJob(id){
+  const j = jobById(id); if (!j || j.status >= 4) return;
+  if (j.kind === 'order' && j.status < 2) {
+    j.status++;
+    if (j.status === 2) say('Order ready! Waiting for driver.');
+  } else if (!j.driverId) {
+    const d = assignBestDriver(j);
+    if (!d) return say('No online drivers available');
+    driverAcceptJob(j.id, d.id, true);
+    return;
+  } else if (j.status === 1) {
+    j.status = j.kind === 'ride' ? 2 : 3;
+    j.t0 = Date.now();
+    say(j.kind === 'ride' ? 'Driver arrived at pickup!' : 'Driver picked up & on the way!');
+  } else if (j.status === 2) {
+    j.status = 3; j.t0 = Date.now();
+    say('Trip started!');
+  } else if (j.status === 3) {
+    completeJob(j.id);
+    return;
+  }
+  save(); draw();
+}
+
+function cancelJob(id){
+  const j = jobById(id); if (!j || j.status >= 3) return;
+  j.status = 9;
+  if (j.pay === 'wallet') addWalletTx(j.custId, `Refund #${j.id}`, j.fare, 'in');
+  save(); draw(); say(`#${j.id} cancelled`);
+}
+
+function completeJob(id){
+  const j = jobById(id); if (!j || j.status === 4) return;
+  j.status = 4;
+  const d = j.driverId ? acc(j.driverId) : null;
+  if (d) {
+    d.pos = {...j.drop};
+    const earn = j.kind === 'order' ? (j.fee || 120) + (j.tip || 0) : Math.round(j.fare * 0.85);
+    d.earnings = (d.earnings || 0) + earn;
+    d.trips = (d.trips || 0) + 1;
+    if (j.pay === 'wallet' || j.pay === 'card') {
+      addWalletTx(d.id, `Trip payout #${j.id}`, earn, 'in');
+    }
+    addNotif(d.id, `Completed #${j.id}! Earned ${money(earn)}.`);
+  }
+  addNotif(j.custId, `${jobTitle(j)} #${j.id} completed! Tap to rate.`);
+  save(); draw();
+  say(`#${j.id} completed!`);
+}
+
+// ------------- Customer Activity & Wallet
+function renderActivity(){
+  const u = me();
+  const mine = S.jobs.filter(j => j.custId === u.id && (S.actFilter === 'all' || j.kind === S.actFilter));
+  return `<h1>${t('activity')}</h1>
+    <div class="seg" style="margin-top:10px">
+      ${[['all','All'],['ride','Rides'],['order','Food/Mkt'],['parcel','Flash']].map(([k,l])=>`<button class="${S.actFilter===k?'on':''}" onclick="S.actFilter='${k}';draw()">${l}</button>`).join('')}
+    </div>
+    ${mine.length ? mine.map(j => `<div class="card">
+      <div class="row sp"><b>${esc(jobTitle(j))} · #${j.id}</b>${jobPill(j)}</div>
+      <p style="margin:3px 0">${esc(j.pickup.name)} → ${esc(j.drop.name)}</p>
+      <div class="row sp" style="margin-top:6px">
+        <span class="xs">${j.time} · ${esc(j.pay)} · <b>${money(j.fare)}</b></span>
+        <div class="row" style="gap:6px">
+          ${j.status===4&&!j.rated?`<button class="btn warn xs" onclick="S.ratingId='${j.id}';S.rateStars=5;S.modal='rate';draw()">⭐ Rate</button>`:''}
+          <button class="btn o xs" onclick="S.trackId='${j.id}';go('track')">${j.status<4?t('track'):'View'}</button>
+        </div>
+      </div>
+    </div>`).join('') : `<div class="empty"><div class="big">🧾</div><p>No trips or orders yet.</p></div>`}`;
+}
+
+function renderWallet(){
+  const u = me();
+  const txs = S.walletTx.filter(x => x.uid === u.id);
+  return `<h1>${t('wallet')}</h1>
+    <div class="gcard" style="margin-top:10px">
+      <p>${esc(APP_NAME)} Wallet Balance</p>
+      <div style="font-size:32px;font-weight:800;margin:4px 0">${money(u.wallet||0)}</div>
+      ${u.role==='customer'?`<p>🎁 ${u.points||0} Loyalty Points</p>`:''}
+      <div class="row wrap" style="margin-top:12px;gap:6px">
+        ${[500,1000,2500].map(a=>`<button class="btn sm" style="background:rgba(255,255,255,.22);color:#fff" onclick="topUp(${a})">+ ${money(a)}</button>`).join('')}
+      </div>
+    </div>
+    <h2>${t('offers')}</h2>
+    <div class="hscroll">
+      ${PROMOS.map(p=>`<div class="promo-card ${p.cls}" style="width:210px">
+        <b style="font-size:13px">${esc(tr(p.title,p.ta,p.si))}</b>
+        <div class="row sp"><code style="background:rgba(255,255,255,.2);padding:2px 7px;border-radius:6px;font-weight:800">${p.code}</code>
+        <button class="btn xs" style="background:#fff;color:#12241a" onclick="copyPromo('${p.code}','${p.scope}')">${t('apply')}</button></div>
+      </div>`).join('')}
+    </div>
+    <h2>Transaction History</h2>
+    ${txs.length ? txs.map(x=>`<div class="card row sp">
+      <div><b>${esc(x.title)}</b><p class="xs">${esc(x.time)}</p></div>
+      <b style="color:${x.type==='in'?'var(--brand)':'var(--red)'}">${x.type==='in'?'+':'−'}${money(x.amt)}</b>
+    </div>`).join('') : `<p class="mu">No transactions yet.</p>`}`;
+}
+
+function topUp(amt){
+  const u = me(); if (!u) return;
+  addWalletTx(u.id, 'Demo Wallet Top-up', amt, 'in');
+  save(); draw(); say(`Added ${money(amt)} to wallet!`);
+}
+
+// ------------- Driver Partner Cockpit (PickMe / Uber Driver style)
+function renderDriverJobs(){
+  const d = me();
+  const act = S.jobs.find(j => j.driverId === d.id && j.status >= 1 && j.status <= 3);
+  const avail = d.online ? S.jobs.filter(j =>
+    !j.driverId && j.status !== 9 &&
+    ((j.kind === 'ride' && j.status === 0) ||
+     (j.kind === 'parcel' && j.status === 0) ||
+     (j.kind === 'order' && j.status === 2))
+  ) : [];
+
+  return `
+    <div class="gcard row sp">
+      <div>
+        <div class="row" style="gap:6px"><span class="${d.online?'live-dot':'off-dot'}"></span><b style="font-size:16px">${d.online?t('online'):t('offline')}</b></div>
+        <p>${vehById(d.veh).ic} ${vehById(d.veh).name} · ${esc(d.plate||'')}</p>
+      </div>
+      <button class="sw ${d.online?'on':''}" onclick="toggleDriverOnline()" aria-label="Toggle Online"><i></i></button>
+    </div>
+
+    <div class="grid3" style="margin-bottom:12px">
+      <div class="stat"><b>${money(d.earnings||0)}</b><small>Today</small></div>
+      <div class="stat"><b>${d.trips||0}</b><small>Trips</small></div>
+      <div class="stat"><b>⭐ ${(d.rating||4.9).toFixed(1)}</b><small>Rating</small></div>
+    </div>
+
+    ${act ? `<div class="acard row sp">
+      <div><b>Active Job #${act.id}</b><p style="color:#3d2900">${esc(jobStatusText(act))}</p></div>
+      <button class="btn sm" style="background:#1d1300;color:#fff" onclick="go('ractive')">Open →</button>
+    </div>` : ''}
+
+    <h2>Incoming Requests (${avail.length})</h2>
+    ${!d.online ? `<div class="empty"><div class="big">😴</div><p>You are offline. Toggle Online above to accept Rides & Deliveries.</p></div>` :
+      avail.length ? avail.map(j => {
+        const pickKm = distKm(d.pos, j.pickup).toFixed(1);
+        const earn = j.kind === 'order' ? (j.fee || 120) + (j.tip || 0) : Math.round(j.fare * 0.85);
+        return `<div class="card">
+          <div class="row sp"><b>${esc(jobTitle(j))} #${j.id}</b><span class="pill">${pickKm} km away</span></div>
+          <p style="margin:4px 0">🟢 ${esc(j.pickup.name)} → 🔴 ${esc(j.drop.name)}</p>
+          <p class="xs">Trip: ${j.km||1} km · Payment: <b>${esc(j.pay)}</b></p>
+          <div class="row sp" style="margin-top:10px">
+            <div><span class="xs">You earn</span><div style="font-size:16px;font-weight:800;color:var(--brand)">${money(earn)}</div></div>
+            <button class="btn sm" onclick="driverAcceptJob('${j.id}','${d.id}',false)">Accept</button>
+          </div>
+        </div>`;
+      }).join('') : `<div class="empty"><div class="big">📡</div><p>Waiting for Ride, Food or Parcel requests in Horowpothana...</p></div>`
+    }
+
+    <h2>My Standby Location</h2>
+    ${renderMap({id:'drv-loc-map', compact:true, drivers:[d], pickMode:'driver', overlayTop:`<span class="map-chip">Tap map to update your pin</span>`})}`;
+}
+
+function toggleDriverOnline(){
+  const d = me(); if (!d) return;
+  d.online = !d.online;
+  save(); draw(); say(d.online ? 'You are now ONLINE' : 'You are now OFFLINE');
+}
+
+function driverAcceptJob(jobId, driverId, isDemoAuto){
+  const j = jobById(jobId), d = acc(driverId);
+  if (!j || !d || j.driverId) return say('Job already taken');
+  j.driverId = d.id;
+  j.legPath = routeBetween(d.pos, j.pickup);
+  j.t0 = Date.now();
+  j.status = j.kind === 'order' ? 3 : 1;
+  addNotif(j.custId, `${d.name} (${d.plate}) accepted #${j.id}!`);
+  if (!isDemoAuto) {
+    S.tab = 'ractive';
+    S.trackId = j.id;
+  }
+  save(); draw(); say(`${d.name} accepted #${j.id}!`);
+}
+
+function renderDriverActive(){
+  const d = me();
+  const j = S.jobs.find(x => x.driverId === d.id && x.status >= 1 && x.status <= 3);
+  if (!j) return `<h1>${t('active')}</h1><div class="empty"><div class="big">🛺</div><p>No active job. Accept a request from Jobs tab.</p><button class="btn sm" style="margin-top:10px" onclick="go('jobs')">Go to Jobs</button></div>`;
+  const cust = acc(j.custId);
+  const leg = (j.status === 1 && j.kind !== 'order') ? (j.legPath || routeBetween(d.pos, j.pickup)) : j.path;
+  const prog = driverAnimProgress(j);
+  const pos = j.status === 2 ? {x:j.pickup.x,y:j.pickup.y} : samplePath(leg, prog);
+
+  return `
+    ${renderMap({
+      id:'ractive-map', edge:true, pickup:j.pickup, drop:j.drop,
+      driver:{...pos, ic:vehById(d.veh).ic}, path:leg, progress:j.status===2?0:prog,
+      overlayTop:`<span class="map-chip">${esc(jobStatusText(j))}</span><span class="map-chip">#${j.id}</span>`
+    })}
+    <div style="padding:12px 14px 0">
+      <div class="card">
+        <div class="row sp">
+          <div><b>${esc(cust?cust.name:'Customer')}</b><p>${esc(j.pickup.name)} → ${esc(j.drop.name)}</p></div>
+          <span class="pill">${money(j.fare)}</span>
+        </div>
+        <div class="row" style="margin-top:10px;gap:6px">
+          <a class="btn sec sm grow" href="tel:+${esc(cust?.phone||'')}">📞 ${t('call')}</a>
+          <a class="btn sec sm grow" target="_blank" rel="noopener" href="https://wa.me/${esc(cust?.phone||'')}">💬 ${t('wa')}</a>
+          <button class="btn sec sm grow" onclick="S.chatId='${j.id}';S.modal='chat';draw()">✉️ ${t('chat')}</button>
+        </div>
+      </div>
+
+      ${j.kind === 'ride' && j.status === 1 ? `<button class="btn" onclick="drvStep('${j.id}',2)">📍 I've Arrived at Pickup</button>` : ''}
+      ${j.kind === 'ride' && j.status === 2 ? `<div class="card">
+        <label class="fld-lbl">Ask customer for Ride OTP (demo OTP: <b>${esc(j.otp)}</b>)</label>
+        <div class="row" style="gap:8px">
+          <input id="drv-otp" style="margin:0;letter-spacing:3px;font-weight:800" maxlength="4" placeholder="4-digit PIN" value="${esc(j.otp)}">
+          <button class="btn sm" onclick="drvVerifyOtp('${j.id}')">Start Trip</button>
+        </div>
+      </div>` : ''}
+      ${j.kind === 'parcel' && j.status === 1 ? `<button class="btn" onclick="drvStep('${j.id}',3)">📦 Parcel Picked Up</button>` : ''}
+      ${j.status === 3 ? `<button class="btn" style="padding:15px" onclick="completeJob('${j.id}');S.tab='jobs';draw()">✅ Complete & Collect ${esc(j.pay==='cash'?money(j.fare):'(Paid)')}</button>` : ''}
+    </div>`;
+}
+
+function drvStep(id, nextStatus){
+  const j = jobById(id); if (!j) return;
+  j.status = nextStatus; j.t0 = Date.now();
+  addNotif(j.custId, `Update on #${j.id}: ${jobStatusText(j)}`);
+  save(); draw(); say(jobStatusText(j));
+}
+
+function drvVerifyOtp(id){
+  const j = jobById(id); if (!j) return;
+  const val = ($('drv-otp')?.value || '').trim();
+  if (val !== j.otp) return say('Invalid OTP! Check with customer.');
+  drvStep(id, 3);
+}
+
+function renderDriverEarnings(){
+  const d = me();
+  const done = S.jobs.filter(j => j.driverId === d.id && j.status === 4);
+  return `<h1>${t('earnings')}</h1>
+    <div class="gcard" style="margin-top:10px">
+      <p>Total Partner Earnings</p>
+      <div style="font-size:32px;font-weight:800">${money(d.earnings||0)}</div>
+      <p>${d.trips||0} completed trips · Wallet ${money(d.wallet||0)}</p>
+    </div>
+    <h2>Recent Completed Jobs</h2>
+    ${done.length ? done.map(j => {
+      const earn = j.kind === 'order' ? (j.fee||120)+(j.tip||0) : Math.round(j.fare*0.85);
+      return `<div class="card row sp">
+        <div><b>${esc(jobTitle(j))} #${j.id}</b><p class="xs">${j.time} · ${esc(j.pay)} · ${j.km||0} km</p></div>
+        <b style="color:var(--brand)">+${money(earn)}</b>
+      </div>`;
+    }).join('') : `<p class="mu">Complete your first ride or delivery to see payouts here.</p>`}`;
+}
+
+// ------------- Store / Restaurant Partner Dashboard
+function renderStoreOrders(){
+  const st = me();
+  const myJobs = S.jobs.filter(j => j.storeId === st.id);
+  const pend = myJobs.filter(j => j.status === 0).length;
+  const rev = myJobs.filter(j => j.status !== 9).reduce((s, j) => s + (j.sub || 0), 0);
+  const onlineDrv = S.accounts.filter(a => a.role === 'driver' && a.online).length;
+
+  return `
+    <div class="gcard row sp">
+      <div><b>${esc(st.name)}</b><p>${st.open?'Accepting orders':'Paused / Closed'} · ${onlineDrv} drivers online</p></div>
+      <button class="sw ${st.open?'on':''}" onclick="me().open=!me().open;save();draw()" aria-label="Toggle Store Open"><i></i></button>
+    </div>
+    <div class="grid3" style="margin-bottom:12px">
+      <div class="stat"><b>${pend}</b><small>New</small></div>
+      <div class="stat"><b>${money(rev)}</b><small>Sales</small></div>
+      <div class="stat"><b>⭐ ${(st.rating||4.8).toFixed(1)}</b><small>Rating</small></div>
+    </div>
+    <h2>Orders Queue (${myJobs.length})</h2>
+    ${myJobs.length ? myJobs.map(j => {
+      const c = acc(j.custId);
+      const d = j.driverId ? acc(j.driverId) : null;
+      return `<div class="card">
+        <div class="row sp"><b>#${j.id} · ${esc(c?c.name:'Customer')}</b>${jobPill(j)}</div>
+        <p class="xs">${j.time} · ${esc(j.addr)} · <b>${esc(j.pay)}</b></p>
+        <div style="margin:7px 0;font-size:13px">
+          ${(j.items||[]).map(i=>`${esc(i.emoji||'📦')} ${i.q}× ${esc(i.name)} <span class="xs">(${esc(i.opt)})</span>`).join('<br>')}
+        </div>
+        <div class="row sp wrap" style="gap:6px">
+          <b>${money(j.sub || j.fare)}</b>
+          <div class="row" style="gap:6px">
+            ${j.status===0?`<button class="btn sm" onclick="storeAdv('${j.id}',1)">Accept</button><button class="btn danger-o xs" onclick="cancelJob('${j.id}')">Reject</button>`:''}
+            ${j.status===1?`<button class="btn sm warn" onclick="storeAdv('${j.id}',2)">Mark Ready → Dispatch</button>`:''}
+            ${j.status===2?`<span class="xs">Waiting driver (${onlineDrv} near)</span>`:''}
+            ${d?`<span class="pill w">${vehById(d.veh).ic} ${esc(d.name)}</span>`:''}
+            ${c?`<a class="btn sec xs" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone||'')}">💬</a>`:''}
+          </div>
+        </div>
+      </div>`;
+    }).join('') : `<div class="empty"><div class="big">🧾</div><p>No customer orders yet. Place one from a Customer account to see it here live!</p></div>`}`;
+}
+
+function storeAdv(id, nextStatus){
+  const j = jobById(id); if (!j) return;
+  j.status = nextStatus;
+  addNotif(j.custId, `Order #${j.id}: ${jobStatusText(j)}`);
+  save(); draw(); say(`Order #${j.id} → ${jobStatusText(j)}`);
+}
+
+function renderStoreMenu(){
+  const st = me();
+  const mine = S.products.filter(p => p.store === st.id);
+  return `<h1>${t('menu')}</h1>
+    <div class="card" style="margin-top:10px">
+      <h3 style="margin-bottom:8px">Add New Product</h3>
+      <form onsubmit="event.preventDefault();addStoreProduct()">
+        <input id="np-name" placeholder="Product name (e.g. Fish Kottu)">
+        <div class="grid2">
+          <input id="np-price" type="number" min="1" step="1" placeholder="Price (LKR)">
+          <input id="np-unit" placeholder="Unit (e.g. 1 pack)">
+        </div>
+        <div class="grid2">
+          <select id="np-cat">${CATS.filter(c=>c.id!=='all').map(c=>`<option value="${c.id}">${c.ic} ${c.en}</option>`).join('')}</select>
+          <select id="np-emoji">${['🍛','🍲','🍚','🥖','🍰','🧃','🥛','🍎','🥬','🥚','💊','📦','🥤','🍗','🍕'].map(e=>`<option>${e}</option>`).join('')}</select>
+        </div>
+        <input id="np-opts" placeholder="Options (comma sep, e.g. Normal, Large +Rs. 200)">
+        <label class="fld-lbl">Photo (optional, max 1.5 MB)</label>
+        <input id="np-img" type="file" accept="image/*">
+        <button class="btn" type="submit">+ Add Item</button>
+      </form>
+    </div>
+    <h2>Your Items (${mine.length})</h2>
+    ${mine.length ? mine.map(p => `<div class="card row sp">
+      <div class="row grow">
+        <div class="thumb sm">${p.img?`<img src="${esc(p.img)}" alt="">`:esc(p.emoji)}</div>
+        <div class="grow">
+          <b>${esc(p.name)}</b>
+          <p>${esc(p.unit)} · <b>${money(p.price)}</b></p>
+        </div>
+      </div>
+      <div class="row" style="gap:6px">
+        <button class="sw ${p.inStock?'on':''}" onclick="toggleStock('${p.id}')" title="In Stock"></button>
+        <button class="btn danger-o xs" onclick="deleteProduct('${p.id}')">Del</button>
+      </div>
+    </div>`).join('') : `<p class="mu">No items yet.</p>`}`;
+}
+
+function addStoreProduct(){
+  const st = me(); if (!st) return;
+  const name = ($('np-name')?.value || '').trim();
+  const price = parseFloat($('np-price')?.value);
+  if (!name) return say('Enter product name');
+  if (isNaN(price) || price <= 0) return say('Price must be greater than Rs. 0');
+  const unit = ($('np-unit')?.value || '').trim() || '1 pc';
+  const cat = $('np-cat').value;
+  const emoji = $('np-emoji').value;
+  const rawOpts = ($('np-opts')?.value || '').split(',').map(x => x.trim()).filter(Boolean);
+  const p = {id:uid('p'), store:st.id, name, price:Math.round(price), unit, emoji, cat, inStock:true, opts:rawOpts.length?rawOpts:['Standard']};
+  const file = $('np-img')?.files?.[0];
+  const commit = () => { S.products.unshift(p); save(); draw(); say('Product added!'); };
+  if (file) {
+    if (file.size > 1.5 * 1024 * 1024) return say('Image must be under 1.5 MB');
+    const r = new FileReader();
+    r.onload = () => { p.img = r.result; commit(); };
+    r.onerror = () => say('Could not read image');
+    r.readAsDataURL(file);
+  } else commit();
+}
+
+function toggleStock(pid){
+  const p = prod(pid); if (!p) return;
+  p.inStock = !p.inStock;
+  save(); draw();
+}
+
+function deleteProduct(pid){
+  S.products = S.products.filter(p => p.id !== pid);
+  // BUG FIX: Also clean deleted product from cart immediately!
+  S.cart = S.cart.filter(c => c.pid !== pid);
+  save(); draw(); say('Product removed');
+}
+
+// ------------- Profile
+function renderProfile(){
+  const u = me();
+  return `<h1>${t('profile')}</h1>
+    <div class="card row" style="margin-top:10px">
+      <div class="thumb lg">${roleIcon(u)}</div>
+      <div class="grow">
+        <b style="font-size:17px">${esc(u.name)}</b>
+        <p>${esc(roleLabel(u))}</p>
+        <p>⭐ ${(u.rating||5).toFixed(1)} (${u.ratings||0} reviews)</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row sp" style="margin-bottom:10px">
+        <span>🌙 ${t('dark')}</span>
+        <button class="sw ${S.theme==='dark'?'on':''}" onclick="toggleTheme()" aria-label="Dark mode"><i></i></button>
+      </div>
+      <div class="divider"></div>
+      <div class="row sp">
+        <span>🌐 ${t('lang')}</span>
+        ${langBtns()}
+      </div>
+    </div>
+
+    ${u.role==='store' ? `<div class="card">
+      <h3>Store Pin Location</h3>
+      <p class="xs" style="margin-bottom:8px">Tap the map to set your shop location for distance pricing.</p>
+      ${renderMap({id:'st-loc-map', compact:true, stores:[u], pickMode:'store'})}
+    </div>` : ''}
+
+    <div class="card">
+      <button class="row sp" style="width:100%;background:none;border:0;color:var(--tx);padding:4px 0" onclick="S.modal='places';draw()">
+        <span>📍 ${t('savedPlaces')}</span><span>→</span>
+      </button>
+      <div class="divider"></div>
+      <button class="row sp" style="width:100%;background:none;border:0;color:var(--tx);padding:4px 0" onclick="S.modal='sos';draw()">
+        <span>🆘 Emergency Contacts (119 / 1990)</span><span>→</span>
+      </button>
+    </div>
+
+    <button class="btn sec" style="margin-bottom:8px" onclick="fullLogout()">🔁 Switch Account / ${t('logout')}</button>
+    <button class="btn danger-o" onclick="resetDemo()">🗑 ${t('resetDemo')}</button>
+    <p class="xs" style="text-align:center;margin-top:12px">${esc(APP_NAME)} v1.0 · Horowpothana Prototype (localStorage mode)</p>`;
+}
+
+// ------------- Modals (Notifications, Chat, Rating, SOS, Saved Places, Location Picker)
+function renderModal(){
+  const m = S.modal;
+  if (!m) return '';
+  const u = me();
+  let inner = '';
+
+  if (m === 'notifs') {
+    const list = S.notifs.filter(n => n.uid === u?.id);
+    list.forEach(n => n.read = true);
+    inner = `<h3>🔔 Notifications</h3><div style="margin-top:10px">` +
+      (list.length ? list.map(n=>`<div class="card"><p style="color:var(--tx)">${esc(n.text)}</p><span class="xs">${esc(n.time)}</span></div>`).join('') : `<p class="mu">No notifications yet.</p>`) +
+      `</div>`;
+  } else if (m === 'chat') {
+    const j = jobById(S.chatId);
+    if (j) {
+      const quick = u.role === 'driver'
+        ? ['On my way!', 'I reached the junction', 'Please come outside']
+        : ['I am near the bus stand', 'Please call me', 'Coming out in 1 min'];
+      inner = `<div class="row sp"><h3>💬 Chat · #${j.id}</h3><button class="icon-btn" onclick="S.modal=null;draw()">✕</button></div>
+        <div class="chat-box" id="chat-scroll">
+          ${(j.msgs||[]).length ? j.msgs.map(ms=>`<div class="bub ${ms.from===u.id?'me':'them'}">${esc(ms.text)}<small>${esc(ms.time)}</small></div>`).join('') : `<p class="xs" style="text-align:center;padding:18px 0">No messages yet. Say hello!</p>`}
+        </div>
+        <div class="hscroll" style="margin:6px 0">${quick.map(q=>`<button class="chip" onclick="sendChat('${j.id}','${esc(q)}')">${esc(q)}</button>`).join('')}</div>
+        <form class="row" onsubmit="event.preventDefault();const v=$('chat-inp').value.trim();if(v)sendChat('${j.id}',v);">
+          <input id="chat-inp" style="margin:0" placeholder="Type message...">
+          <button class="btn sm" type="submit">Send</button>
+        </form>`;
+    }
+  } else if (m === 'rate') {
+    const j = jobById(S.ratingId);
+    inner = `<div style="text-align:center">
+      <h3>${t('rateTitle')}</h3>
+      <p class="xs" style="margin-top:4px">${esc(j?jobTitle(j):'')} #${esc(j?.id||'')}</p>
+      <div class="stars">${[1,2,3,4,5].map(n=>`<button class="${n<=S.rateStars?'on':''}" onclick="S.rateStars=${n};draw()">⭐</button>`).join('')}</div>
+      <textarea id="rate-note" placeholder="Write a quick comment (optional)..."></textarea>
+      <button class="btn" onclick="submitRating('${j?.id||''}')">${t('submit')}</button>
+    </div>`;
+  } else if (m === 'sos') {
+    inner = `<h3>🆘 Horowpothana Emergency Contacts</h3>
+      <p class="xs" style="margin:4px 0 12px">Tap to dial immediately in an emergency.</p>
+      <a class="btn danger" style="margin-bottom:8px" href="tel:119">🚓 Sri Lanka Police — 119</a>
+      <a class="btn warn" style="margin-bottom:8px" href="tel:1990">🚑 Suwa Seriya Ambulance — 1990</a>
+      <a class="btn sec" style="margin-bottom:8px" href="tel:110">🔥 Fire & Rescue — 110</a>
+      <button class="btn o" onclick="S.modal=null;draw()">Close</button>`;
+  } else if (m === 'places') {
+    inner = `<h3>📍 ${t('savedPlaces')}</h3>
+      <div style="margin-top:10px">${S.savedPlaces.map(sp=>`<div class="card row sp">
+        <div><b>${sp.ic} ${esc(sp.label)}</b><p class="xs">${esc(sp.name)}</p></div>
+        <button class="btn sm sec" onclick="S.custLoc={x:${sp.x},y:${sp.y},name:'${esc(sp.name)}'};S.modal=null;save();draw();say('Location updated')">Use</button>
+      </div>`).join('')}</div>`;
+  } else if (m === 'locpick') {
+    inner = `<h3>📍 Choose Your Location</h3>
+      <p class="xs" style="margin-bottom:8px">Tap the Horowpothana map or select a landmark below.</p>
+      ${renderMap({id:'modal-loc-map', compact:false, showLandmarks:true, pickup:S.custLoc, pickMode:'cust'})}
+      <div class="hscroll" style="margin-top:10px">
+        ${LANDMARKS.slice(0,10).map(l=>`<button class="chip" onclick="applyPickedPoint('cust',{x:${l.x},y:${l.y},name:'${esc(l.name)}'})">${l.ic} ${esc(l.name.split(' /')[0])}</button>`).join('')}
+      </div>`;
+  }
+
+  return `<div class="backdrop" onclick="if(event.target===this){S.modal=null;draw()}">
+    <div class="sheet"><div class="handle"></div>${inner}</div>
+  </div>`;
+}
+
+function sendChat(jobId, text){
+  const j = jobById(jobId), u = me();
+  if (!j || !u) return;
+  j.msgs = j.msgs || [];
+  j.msgs.push({from:u.id, text, time:nowTime()});
+  const target = u.id === j.custId ? j.driverId : j.custId;
+  if (target) addNotif(target, `Message on #${j.id}: ${text}`);
+  save(); draw();
+  const cs = $('chat-scroll'); if (cs) cs.scrollTop = cs.scrollHeight;
+}
+
+function submitRating(jobId){
+  const j = jobById(jobId);
+  if (!j) { S.modal = null; draw(); return; }
+  j.rated = true;
+  const target = acc(j.driverId || j.storeId);
+  if (target) {
+    const cnt = (target.ratings || 0) + 1;
+    target.rating = (((target.rating || 5) * (target.ratings || 0)) + S.rateStars) / cnt;
+    target.ratings = cnt;
+  }
+  S.modal = null; S.ratingId = null;
+  save(); draw(); say('Thanks for your rating! ⭐');
+}
+
+// ------------- Header, Nav & Master Draw
+function draw(){
+  applyTheme();
+  const hdr = $('hdr'), main = $('main'), nav = $('nav'), mroot = $('modal-root');
+  if (S.splash) {
+    hdr.style.display = 'none'; nav.innerHTML = ''; main.innerHTML = renderSplash(); mroot.innerHTML = ''; return;
+  }
+  const u = me();
+  if (!u && S.obOn) {
+    hdr.style.display = 'none'; nav.innerHTML = ''; main.className = 'no-pad-bot';
+    main.innerHTML = renderOnboarding(); mroot.innerHTML = ''; return;
+  }
+  if (!u) {
+    hdr.style.display = 'none'; nav.innerHTML = ''; main.className = 'no-pad-bot';
+    main.innerHTML = renderAuth(); mroot.innerHTML = ''; return;
+  }
+
+  // Logged-in Header
+  hdr.style.display = 'flex';
+  const unread = S.notifs.filter(n => n.uid === u.id && !n.read).length;
+  hdr.innerHTML = `
+    <div class="hdr-left">
+      <div class="brand-dot" onclick="go('${u.role==='driver'?'jobs':u.role==='store'?'orders':'home'}')" style="cursor:pointer">${esc(APP_MONO)}</div>
+      <button class="loc-pill" onclick="S.modal='locpick';draw()">📍 ${esc(u.role==='store'?(u.area||'Horowpothana'):(S.custLoc.name||'Horowpothana').split(' /')[0])}</button>
+    </div>
+    <div class="hdr-right">
+      <button class="icon-btn" onclick="toggleLang()" title="Switch language">${langShort()}</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="Theme">${S.theme==='dark'?'☀️':'🌙'}</button>
+      <button class="icon-btn" onclick="S.modal='notifs';draw()" title="Notifications">🔔${unread?`<span class="dot-cnt">${unread}</span>`:''}</button>
+    </div>`;
+
+  // Role Navigation Tabs
+  let tabs = [];
+  if (u.role === 'driver') {
+    const availCnt = u.online ? S.jobs.filter(j => !j.driverId && j.status !== 9 && ((j.kind==='ride'||j.kind==='parcel')&&j.status===0 || j.kind==='order'&&j.status===2)).length : 0;
+    tabs = [
+      ['jobs','🧭',t('deliveries'),availCnt],
+      ['ractive','📍',t('active'),S.jobs.some(j=>j.driverId===u.id&&j.status>=1&&j.status<=3)?1:0],
+      ['earnings','💰',t('earnings'),0],
+      ['profile','👤',t('profile'),0]
+    ];
+  } else if (u.role === 'store') {
+    const newCnt = S.jobs.filter(j => j.storeId === u.id && j.status === 0).length;
+    tabs = [
+      ['orders','🧾',t('orders'),newCnt],
+      ['menu','📦',t('menu'),0],
+      ['profile','👤',t('profile'),0]
+    ];
+  } else {
+    const cartCnt = S.cart.reduce((a, c) => a + c.q, 0);
+    tabs = [
+      ['home','🏠',t('home'),0],
+      ['ride','🛺',t('ride'),0],
+      ['cart','🛒',t('cart'),cartCnt],
+      ['activity','🧾',t('activity'),0],
+      ['profile','👤',t('profile'),0]
+    ];
+  }
+
+  const views = {
+    home: renderCustomerHome,
+    ride: renderRideBooking,
+    parcel: renderParcel,
+    cart: renderCart,
+    done: renderDone,
+    activity: renderActivity,
+    wallet: renderWallet,
+    track: renderTrackView,
+    jobs: renderDriverJobs,
+    ractive: renderDriverActive,
+    earnings: renderDriverEarnings,
+    orders: renderStoreOrders,
+    menu: renderStoreMenu,
+    profile: renderProfile
+  };
+
+  const viewFn = views[S.tab] || (u.role==='driver'?renderDriverJobs:u.role==='store'?renderStoreOrders:renderCustomerHome);
+  main.className = ['ride','parcel','track','ractive'].includes(S.tab) ? 'flush' : '';
+  const prevScroll = main.scrollTop;
+  main.innerHTML = viewFn();
+  main.scrollTop = prevScroll;
+
+  nav.innerHTML = tabs.map(([k, ic, lbl, cnt]) => {
+    const active = S.tab === k || (k === 'activity' && S.tab === 'track' && u.role === 'customer') || (k === 'home' && ['parcel','wallet','done'].includes(S.tab));
+    return `<button class="${active?'on':''}" onclick="go('${k}')"><b>${ic}</b><span>${esc(lbl)}</span>${cnt?`<span class="badge">${cnt}</span>`:''}</button>`;
+  }).join('');
+
+  mroot.innerHTML = renderModal();
+}
+
+// Smooth live simulation tick (never wipes the whole DOM!)
+setInterval(() => {
+  let completedAny = false;
+  for (const j of S.jobs) {
+    if (j.driverId && j.t0) {
+      if ((j.kind === 'ride' || j.kind === 'parcel') && j.status === 1 && driverAnimProgress(j) >= 1) {
+        j.status = j.kind === 'ride' ? 2 : 3;
+        j.t0 = Date.now();
+        addNotif(j.custId, `Update #${j.id}: ${jobStatusText(j)}`);
+        completedAny = true;
+      } else if (j.status === 3 && driverAnimProgress(j) >= 1) {
+        completeJob(j.id);
+        return; // completeJob already saves & redraws
+      }
+    }
+  }
+  if (completedAny) { save(); draw(); return; }
+  if (S.tab === 'track' || S.tab === 'ractive') updateTrackLive();
+}, 700);
+
+// Boot
+applyTheme();
+draw();
+if (S.splash) {
+  setTimeout(() => { S.splash = false; save(); draw(); }, 1100);
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
